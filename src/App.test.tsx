@@ -1,0 +1,92 @@
+import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import App from './App';
+import { SETTINGS_KEY } from './domain/storage';
+
+describe('App', () => {
+  beforeEach(() => {
+    localStorage.clear();
+  });
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it('タイトルと初期表示（すべて0・ボタン無効）が出る', () => {
+    render(<App />);
+    expect(screen.getByRole('heading', { name: '文字数カウンター' })).toBeInTheDocument();
+    expect(screen.getByLabelText('文字数（空白・改行含む）')).toHaveTextContent('0字');
+    expect(screen.getByLabelText('原稿用紙換算（400字詰め）')).toHaveTextContent('0枚');
+    expect(screen.getByRole('button', { name: 'コピー' })).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'クリア' })).toBeDisabled();
+  });
+
+  it('入力すると集計がリアルタイムに更新される', async () => {
+    const user = userEvent.setup({ delay: null });
+    render(<App />);
+    await user.type(screen.getByLabelText('テキスト'), 'こんにちは。{enter}Hello world!');
+    expect(screen.getByLabelText('文字数（空白・改行含む）')).toHaveTextContent('19字');
+    expect(screen.getByLabelText('文字数（空白・改行除く）')).toHaveTextContent('17字');
+    expect(screen.getByLabelText('行数')).toHaveTextContent('2行');
+    expect(screen.getByLabelText('単語数（英単語・数字）')).toHaveTextContent('2語');
+    expect(screen.getByLabelText('文の数')).toHaveTextContent('2文');
+  });
+
+  it('クリアでテキストと集計が空に戻る', async () => {
+    const user = userEvent.setup({ delay: null });
+    render(<App />);
+    await user.type(screen.getByLabelText('テキスト'), 'abc');
+    await user.click(screen.getByRole('button', { name: 'クリア' }));
+    expect(screen.getByLabelText('テキスト')).toHaveValue('');
+    expect(screen.getByLabelText('文字数（空白・改行含む）')).toHaveTextContent('0字');
+  });
+
+  it('コピーでクリップボードに書き込み、完了メッセージが出る', async () => {
+    const user = userEvent.setup({ delay: null });
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, 'clipboard', {
+      value: { writeText },
+      configurable: true,
+    });
+    render(<App />);
+    await user.type(screen.getByLabelText('テキスト'), 'abc');
+    await user.click(screen.getByRole('button', { name: 'コピー' }));
+    expect(writeText).toHaveBeenCalledWith('abc');
+    expect(await screen.findByText('コピーしました')).toBeInTheDocument();
+  });
+
+  it('コピーに失敗したら失敗メッセージが出る', async () => {
+    const user = userEvent.setup({ delay: null });
+    const writeText = vi.fn().mockRejectedValue(new Error('denied'));
+    Object.defineProperty(navigator, 'clipboard', {
+      value: { writeText },
+      configurable: true,
+    });
+    render(<App />);
+    await user.type(screen.getByLabelText('テキスト'), 'abc');
+    await user.click(screen.getByRole('button', { name: 'コピー' }));
+    expect(await screen.findByText('コピーできませんでした')).toBeInTheDocument();
+  });
+
+  it('原稿用紙の字数を200字詰めに変えると換算と保存が更新される', async () => {
+    const user = userEvent.setup({ delay: null });
+    render(<App />);
+    await user.click(screen.getByText('200字詰め'));
+    expect(screen.getByLabelText('原稿用紙換算（200字詰め）')).toBeInTheDocument();
+    const stored = JSON.parse(localStorage.getItem(SETTINGS_KEY) ?? '{}') as {
+      settings: { manuscriptSize: number };
+    };
+    expect(stored.settings.manuscriptSize).toBe(200);
+  });
+
+  it('保存済み設定が復元され、入力テキストは復元されない', () => {
+    localStorage.setItem(
+      SETTINGS_KEY,
+      JSON.stringify({ version: 1, settings: { manuscriptSize: 200 } }),
+    );
+    render(<App />);
+    expect(screen.getByLabelText('原稿用紙換算（200字詰め）')).toBeInTheDocument();
+    expect(screen.getByLabelText('テキスト')).toHaveValue('');
+  });
+});

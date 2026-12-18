@@ -1,0 +1,33 @@
+/** 原稿用紙1枚あたりの字数。400字詰め（既定）または200字詰め。 */
+export type ManuscriptSize = 200 | 400;
+
+/** 保存する設定。入力テキスト自体は保存しない。 */
+export interface CounterSettings {
+  manuscriptSize: ManuscriptSize;
+}
+
+/** テキストの集計結果。数え方の定義は spec.md「集計の仕様」を参照。 */
+export interface TextStats {
+  /** 文字数（空白・改行を含む、Unicodeコードポイント単位） */
+  characters: number;
+  /** 文字数（空白・タブ・改行など空白文字を除く） */
+  charactersWithoutWhitespace: number;
+  /** 文字数（改行のみ除く。原稿用紙換算の元になる） */
+  charactersWithoutLineBreaks: number;
+  /** 行数（空テキストは0） */
+  lines: number;
+  /** 空でない行の数 */
+  nonEmptyLines: number;
+  /** 段落数（空行で区切られた、空でないまとまりの数） */
+  paragraphs: number;
+  /** 英単語・数字の単語数 */
+  words: number;
+  /** 文の数（。！？.!? の区切りで数える） */
+  sentences: number;
+  /** UTF-8でのバイト数 */
+  bytes: number;
+  /** 原稿用紙換算の枚数（切り上げ。空テキストは0） */
+  manuscriptSheets: number;
+  /** 原稿用紙換算の枚数（小数。表示用に小数第2位まで） */
+  manuscriptSheetsExact: number;
+}

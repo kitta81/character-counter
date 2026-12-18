@@ -1,0 +1,65 @@
+import type { CounterSettings, ManuscriptSize, TextStats } from './types';
+
+export const DEFAULT_SETTINGS: CounterSettings = {
+  manuscriptSize: 400,
+};
+
+const LINE_BREAK = /\r\n|\r|\n/;
+const WHITESPACE = /\s/u;
+// 英単語・数字のまとまり。アポストロフィやハイフンでつながる語（don't、well-known）は1語とする
+const WORD = /[A-Za-z0-9]+(?:['’-][A-Za-z0-9]+)*/g;
+const SENTENCE_END = /[。！？.!?]+/g;
+
+/** Unicodeコードポイント単位の文字数（サロゲートペアは1文字）。 */
+function countCodePoints(text: string): number {
+  return Array.from(text).length;
+}
+
+/**
+ * テキストを集計する純粋関数。数え方の定義は spec.md「集計の仕様」参照。
+ * 原稿用紙換算は改行を除いた文字数を1枚あたり字数で割り、切り上げた枚数と
+ * 小数の枚数の両方を返す（空テキストはどちらも0）。
+ */
+export function countText(text: string, manuscriptSize: ManuscriptSize): TextStats {
+  const characters = countCodePoints(text);
+  const withoutWhitespace = Array.from(text).filter((ch) => !WHITESPACE.test(ch)).length;
+  const withoutLineBreaks = countCodePoints(text.replace(/\r\n|\r|\n/g, ''));
+
+  const lineList = text === '' ? [] : text.split(LINE_BREAK);
+  const nonEmptyLines = lineList.filter((line) => line.trim() !== '').length;
+  const paragraphs =
+    text.trim() === ''
+      ? 0
+      : text.split(/(?:\r\n|\r|\n)[ \t\u3000]*(?:\r\n|\r|\n)/).filter((block) => block.trim() !== '')
+          .length;
+
+  const words = text.match(WORD)?.length ?? 0;
+  const sentences = text.match(SENTENCE_END)?.length ?? 0;
+  const bytes = new TextEncoder().encode(text).length;
+
+  const manuscriptSheets =
+    withoutLineBreaks === 0 ? 0 : Math.ceil(withoutLineBreaks / manuscriptSize);
+  const manuscriptSheetsExact =
+    withoutLineBreaks === 0 ? 0 : Math.round((withoutLineBreaks / manuscriptSize) * 100) / 100;
+
+  return {
+    characters,
+    charactersWithoutWhitespace: withoutWhitespace,
+    charactersWithoutLineBreaks: withoutLineBreaks,
+    lines: lineList.length,
+    nonEmptyLines,
+    paragraphs,
+    words,
+    sentences,
+    bytes,
+    manuscriptSheets,
+    manuscriptSheetsExact,
+  };
+}
+
+/** 設定を正規化する。未知の値は既定値に寄せる。 */
+export function normalizeSettings(input: Partial<CounterSettings>): CounterSettings {
+  return {
+    manuscriptSize: input.manuscriptSize === 200 ? 200 : 400,
+  };
+}

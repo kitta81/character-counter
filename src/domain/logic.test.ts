@@ -1,0 +1,106 @@
+import { describe, expect, it } from 'vitest';
+import { DEFAULT_SETTINGS, countText, normalizeSettings } from './logic';
+
+describe('countText', () => {
+  it('空テキストはすべて0になる', () => {
+    expect(countText('', 400)).toEqual({
+      characters: 0,
+      charactersWithoutWhitespace: 0,
+      charactersWithoutLineBreaks: 0,
+      lines: 0,
+      nonEmptyLines: 0,
+      paragraphs: 0,
+      words: 0,
+      sentences: 0,
+      bytes: 0,
+      manuscriptSheets: 0,
+      manuscriptSheetsExact: 0,
+    });
+  });
+
+  it('日本語テキストの文字数・バイト数・文の数を数える', () => {
+    const stats = countText('こんにちは。世界！', 400);
+    expect(stats.characters).toBe(9);
+    expect(stats.charactersWithoutWhitespace).toBe(9);
+    expect(stats.bytes).toBe(27); // 日本語・句読点はUTF-8で3バイト
+    expect(stats.sentences).toBe(2);
+    expect(stats.lines).toBe(1);
+    expect(stats.paragraphs).toBe(1);
+  });
+
+  it('空白・タブ・全角スペース・改行を除いた文字数を数える', () => {
+    const stats = countText('a b\tc　d\ne', 400);
+    expect(stats.characters).toBe(9);
+    expect(stats.charactersWithoutWhitespace).toBe(5);
+    expect(stats.charactersWithoutLineBreaks).toBe(8);
+    expect(stats.lines).toBe(2);
+  });
+
+  it('サロゲートペア（絵文字）は1文字として数える', () => {
+    const stats = countText('😀a', 400);
+    expect(stats.characters).toBe(2);
+    expect(stats.bytes).toBe(5);
+  });
+
+  it('CRLF・CR・LFの改行をすべて行区切りとして数える', () => {
+    expect(countText('a\r\nb\rc\nd', 400).lines).toBe(4);
+    expect(countText('a\r\nb', 400).charactersWithoutLineBreaks).toBe(2);
+    expect(countText('a\n', 400).lines).toBe(2);
+  });
+
+  it('空行を除いた行数と段落数を数える', () => {
+    const stats = countText('一行目\n二行目\n\n三行目\n   \n四行目', 400);
+    expect(stats.lines).toBe(6);
+    expect(stats.nonEmptyLines).toBe(4);
+    expect(stats.paragraphs).toBe(3);
+  });
+
+  it('空白だけのテキストは段落0・空でない行0になる', () => {
+    const stats = countText('  \n　\n', 400);
+    expect(stats.paragraphs).toBe(0);
+    expect(stats.nonEmptyLines).toBe(0);
+    expect(stats.charactersWithoutWhitespace).toBe(0);
+  });
+
+  it('英単語・数字を単語として数え、アポストロフィやハイフンの語は1語にする', () => {
+    expect(countText("Hello world, don't stop. well-known 123", 400).words).toBe(6);
+    expect(countText('日本語だけの文', 400).words).toBe(0);
+    expect(countText('abc123 def', 400).words).toBe(2);
+  });
+
+  it('文末記号の連続は1文として数える', () => {
+    expect(countText('すごい！！本当？？はい。', 400).sentences).toBe(3);
+    expect(countText('Wait... really?! Yes.', 400).sentences).toBe(3);
+    expect(countText('句読点なし', 400).sentences).toBe(0);
+  });
+
+  it('原稿用紙換算は改行を除いた文字数で切り上げる', () => {
+    expect(countText('あ'.repeat(400), 400).manuscriptSheets).toBe(1);
+    expect(countText('あ'.repeat(401), 400).manuscriptSheets).toBe(2);
+    expect(countText('あ'.repeat(401), 400).manuscriptSheetsExact).toBe(1);
+    expect(countText('あ'.repeat(600), 400).manuscriptSheetsExact).toBe(1.5);
+    // 改行は原稿用紙のマスを消費しない扱い
+    expect(countText(`${'あ'.repeat(400)}\n`, 400).manuscriptSheets).toBe(1);
+  });
+
+  it('200字詰めでも換算できる', () => {
+    const stats = countText('あ'.repeat(450), 200);
+    expect(stats.manuscriptSheets).toBe(3);
+    expect(stats.manuscriptSheetsExact).toBe(2.25);
+  });
+});
+
+describe('normalizeSettings', () => {
+  it('既定値は400字詰め', () => {
+    expect(DEFAULT_SETTINGS).toEqual({ manuscriptSize: 400 });
+  });
+
+  it('200はそのまま、未知の値は400に寄せる', () => {
+    expect(normalizeSettings({ manuscriptSize: 200 })).toEqual({ manuscriptSize: 200 });
+    expect(normalizeSettings({ manuscriptSize: 400 })).toEqual({ manuscriptSize: 400 });
+    expect(normalizeSettings({})).toEqual({ manuscriptSize: 400 });
+    expect(normalizeSettings({ manuscriptSize: 999 as unknown as 200 })).toEqual({
+      manuscriptSize: 400,
+    });
+  });
+});

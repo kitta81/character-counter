@@ -1,0 +1,56 @@
+import { Paper, SimpleGrid, Text } from '@mantine/core';
+import type { ManuscriptSize, TextStats } from '../domain/types';
+
+interface StatsGridProps {
+  stats: TextStats;
+  manuscriptSize: ManuscriptSize;
+}
+
+interface StatItem {
+  label: string;
+  value: string;
+  note?: string;
+}
+
+/** 集計結果の一覧表示。数え方の定義は spec.md「集計の仕様」参照。 */
+export function StatsGrid({ stats, manuscriptSize }: StatsGridProps) {
+  const items: StatItem[] = [
+    { label: '文字数（空白・改行含む）', value: `${stats.characters}字` },
+    { label: '文字数（空白・改行除く）', value: `${stats.charactersWithoutWhitespace}字` },
+    { label: '文字数（改行のみ除く）', value: `${stats.charactersWithoutLineBreaks}字` },
+    { label: '行数', value: `${stats.lines}行`, note: `空行を除く ${stats.nonEmptyLines}行` },
+    { label: '段落数', value: `${stats.paragraphs}段落` },
+    { label: '単語数（英単語・数字）', value: `${stats.words}語` },
+    { label: '文の数', value: `${stats.sentences}文` },
+    { label: 'バイト数（UTF-8）', value: `${stats.bytes}バイト` },
+    {
+      label: `原稿用紙換算（${manuscriptSize}字詰め）`,
+      value: `${stats.manuscriptSheets}枚`,
+      note: `約${stats.manuscriptSheetsExact.toFixed(2)}枚分`,
+    },
+  ];
+
+  return (
+    <SimpleGrid cols={{ base: 2, sm: 3 }} spacing="sm" aria-label="集計結果">
+      {items.map((item) => (
+        <Paper key={item.label} withBorder p="md" radius="md">
+          <Text size="sm" c="dimmed">
+            {item.label}
+          </Text>
+          <Text
+            fw={700}
+            style={{ fontSize: '1.5rem', lineHeight: 1.2, fontVariantNumeric: 'tabular-nums' }}
+            aria-label={item.label}
+          >
+            {item.value}
+          </Text>
+          {item.note ? (
+            <Text size="sm" c="dimmed">
+              {item.note}
+            </Text>
+          ) : null}
+        </Paper>
+      ))}
+    </SimpleGrid>
+  );
+}
