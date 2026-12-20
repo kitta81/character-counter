@@ -8,6 +8,8 @@ const LINE_BREAK = /\r\n|\r|\n/;
 const WHITESPACE = /\s/u;
 // 英単語・数字のまとまり。アポストロフィやハイフンでつながる語（don't、well-known）は1語とする
 const WORD = /[A-Za-z0-9]+(?:['’-][A-Za-z0-9]+)*/g;
+/** 読了時間の目安の換算基準（1分あたりの文字数）。 */
+export const READING_CHARS_PER_MINUTE = 600;
 const SENTENCE_END = /[。！？.!?]+/g;
 
 /** Unicodeコードポイント単位の文字数（サロゲートペアは1文字）。 */
@@ -30,8 +32,9 @@ export function countText(text: string, manuscriptSize: ManuscriptSize): TextSta
   const paragraphs =
     text.trim() === ''
       ? 0
-      : text.split(/(?:\r\n|\r|\n)[ \t\u3000]*(?:\r\n|\r|\n)/).filter((block) => block.trim() !== '')
-          .length;
+      : text
+          .split(/(?:\r\n|\r|\n)[ \t\u3000]*(?:\r\n|\r|\n)/)
+          .filter((block) => block.trim() !== '').length;
 
   const words = text.match(WORD)?.length ?? 0;
   const sentences = text.match(SENTENCE_END)?.length ?? 0;
@@ -54,6 +57,8 @@ export function countText(text: string, manuscriptSize: ManuscriptSize): TextSta
     bytes,
     manuscriptSheets,
     manuscriptSheetsExact,
+    readingTimeSeconds:
+      withoutWhitespace === 0 ? 0 : Math.ceil((withoutWhitespace / READING_CHARS_PER_MINUTE) * 60),
   };
 }
 
