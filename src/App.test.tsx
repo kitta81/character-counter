@@ -18,6 +18,7 @@ describe('App', () => {
     expect(screen.getByRole('heading', { name: '文字数カウンター' })).toBeInTheDocument();
     expect(screen.getByLabelText('文字数（空白・改行含む）')).toHaveTextContent('0字');
     expect(screen.getByLabelText('原稿用紙換算（400字詰め）')).toHaveTextContent('0枚');
+    expect(screen.getByLabelText('読了時間の目安')).toHaveTextContent('約0秒');
     expect(screen.getByRole('button', { name: 'コピー' })).toBeDisabled();
     expect(screen.getByRole('button', { name: 'クリア' })).toBeDisabled();
   });
@@ -31,6 +32,7 @@ describe('App', () => {
     expect(screen.getByLabelText('行数')).toHaveTextContent('2行');
     expect(screen.getByLabelText('単語数（英単語・数字）')).toHaveTextContent('2語');
     expect(screen.getByLabelText('文の数')).toHaveTextContent('2文');
+    expect(screen.getByLabelText('読了時間の目安')).toHaveTextContent('約2秒');
   });
 
   it('クリアでテキストと集計が空に戻る', async () => {

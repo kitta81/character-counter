@@ -15,6 +15,7 @@ describe('countText', () => {
       bytes: 0,
       manuscriptSheets: 0,
       manuscriptSheetsExact: 0,
+      readingTimeSeconds: 0,
     });
   });
 
@@ -81,6 +82,13 @@ describe('countText', () => {
     expect(countText('あ'.repeat(600), 400).manuscriptSheetsExact).toBe(1.5);
     // 改行は原稿用紙のマスを消費しない扱い
     expect(countText(`${'あ'.repeat(400)}\n`, 400).manuscriptSheets).toBe(1);
+  });
+
+  it('読了時間の目安は空白・改行を除く文字数を1分600字で換算し秒に切り上げる', () => {
+    expect(countText('あ'.repeat(600), 400).readingTimeSeconds).toBe(60);
+    expect(countText('あ'.repeat(601), 400).readingTimeSeconds).toBe(61);
+    expect(countText('あ い\nう', 400).readingTimeSeconds).toBe(1);
+    expect(countText('  \n', 400).readingTimeSeconds).toBe(0);
   });
 
   it('200字詰めでも換算できる', () => {
