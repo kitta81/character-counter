@@ -12,6 +12,13 @@ interface StatItem {
   note?: string;
 }
 
+function formatReadingTime(totalSeconds: number): string {
+  if (totalSeconds < 60) return `約${totalSeconds}秒`;
+  const minutes = Math.floor(totalSeconds / 60);
+  const seconds = totalSeconds % 60;
+  return seconds === 0 ? `約${minutes}分` : `約${minutes}分${seconds}秒`;
+}
+
 /** 集計結果の一覧表示。数え方の定義は spec.md「集計の仕様」参照。 */
 export function StatsGrid({ stats, manuscriptSize }: StatsGridProps) {
   const items: StatItem[] = [
@@ -27,6 +34,11 @@ export function StatsGrid({ stats, manuscriptSize }: StatsGridProps) {
       label: `原稿用紙換算（${manuscriptSize}字詰め）`,
       value: `${stats.manuscriptSheets}枚`,
       note: `約${stats.manuscriptSheetsExact.toFixed(2)}枚分`,
+    },
+    {
+      label: '読了時間の目安',
+      value: formatReadingTime(stats.readingTimeSeconds),
+      note: '1分あたり600字で換算',
     },
   ];
 

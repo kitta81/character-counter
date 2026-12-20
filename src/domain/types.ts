@@ -30,4 +30,6 @@ export interface TextStats {
   manuscriptSheets: number;
   /** 原稿用紙換算の枚数（小数。表示用に小数第2位まで） */
   manuscriptSheetsExact: number;
+  /** 読了時間の目安（秒。空白・改行を除く文字数を1分あたり600字で換算し切り上げ。空は0） */
+  readingTimeSeconds: number;
 }
