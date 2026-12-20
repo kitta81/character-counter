@@ -57,8 +57,7 @@ export function countText(text: string, manuscriptSize: ManuscriptSize): TextSta
     bytes,
     manuscriptSheets,
     manuscriptSheetsExact,
-    readingTimeSeconds:
-      withoutWhitespace === 0 ? 0 : Math.ceil((withoutWhitespace / READING_CHARS_PER_MINUTE) * 60),
+    readingTimeSeconds: Math.ceil((withoutWhitespace / READING_CHARS_PER_MINUTE) * 60),
   };
 }
 
