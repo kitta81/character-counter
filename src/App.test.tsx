@@ -101,4 +101,11 @@ describe('App', () => {
     await user.type(screen.getByLabelText('テキスト'), 'a b');
     expect(highlighted).toHaveTextContent('2字');
   });
+  it('最も長い行の文字数が表示される', async () => {
+    const user = userEvent.setup({ delay: null });
+    render(<App />);
+    expect(screen.getByLabelText('最も長い行の文字数')).toHaveTextContent('0字');
+    await user.type(screen.getByLabelText('テキスト'), 'ab{enter}abcd{enter}a');
+    expect(screen.getByLabelText('最も長い行の文字数')).toHaveTextContent('4字');
+  });
 });

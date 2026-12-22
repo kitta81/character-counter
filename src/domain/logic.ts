@@ -36,6 +36,11 @@ export function countText(text: string, manuscriptSize: ManuscriptSize): TextSta
           .split(/(?:\r\n|\r|\n)[ \t\u3000]*(?:\r\n|\r|\n)/)
           .filter((block) => block.trim() !== '').length;
 
+  const longestLineCharacters = lineList.reduce(
+    (max, line) => Math.max(max, countCodePoints(line)),
+    0,
+  );
+
   const words = text.match(WORD)?.length ?? 0;
   const sentences = text.match(SENTENCE_END)?.length ?? 0;
   const bytes = new TextEncoder().encode(text).length;
@@ -58,6 +63,7 @@ export function countText(text: string, manuscriptSize: ManuscriptSize): TextSta
     manuscriptSheets,
     manuscriptSheetsExact,
     readingTimeSeconds: Math.ceil((withoutWhitespace / READING_CHARS_PER_MINUTE) * 60),
+    longestLineCharacters,
   };
 }
 

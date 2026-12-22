@@ -31,6 +31,11 @@ export function StatsGrid({ stats, manuscriptSize }: StatsGridProps) {
       highlighted: true,
     },
     { label: '文字数（改行のみ除く）', value: `${stats.charactersWithoutLineBreaks}字` },
+    {
+      label: '最も長い行の文字数',
+      value: `${stats.longestLineCharacters}字`,
+      note: '空白含む・改行除く',
+    },
     { label: '行数', value: `${stats.lines}行`, note: `空行を除く ${stats.nonEmptyLines}行` },
     { label: '段落数', value: `${stats.paragraphs}段落` },
     { label: '単語数（英単語・数字）', value: `${stats.words}語` },

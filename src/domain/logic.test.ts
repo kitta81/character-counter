@@ -16,6 +16,7 @@ describe('countText', () => {
       manuscriptSheets: 0,
       manuscriptSheetsExact: 0,
       readingTimeSeconds: 0,
+      longestLineCharacters: 0,
     });
   });
 
@@ -110,5 +111,19 @@ describe('normalizeSettings', () => {
     expect(normalizeSettings({ manuscriptSize: 999 as unknown as 200 })).toEqual({
       manuscriptSize: 400,
     });
+  });
+});
+
+describe('countText 最も長い行', () => {
+  it('最も長い行の文字数を数える（空白含む・改行除く）', () => {
+    expect(countText('ab\nabcd\na', 400).longestLineCharacters).toBe(4);
+    expect(countText('a b\ncd', 400).longestLineCharacters).toBe(3);
+    expect(countText('単一行', 400).longestLineCharacters).toBe(3);
+  });
+
+  it('最も長い行は改行の種類によらず、絵文字は1文字で数える', () => {
+    expect(countText('ab\r\nabcde\rxy', 400).longestLineCharacters).toBe(5);
+    expect(countText('😀😀\na', 400).longestLineCharacters).toBe(2);
+    expect(countText('\n\n', 400).longestLineCharacters).toBe(0);
   });
 });
