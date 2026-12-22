@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.4.0](https://github.com/kitta81/character-counter/compare/character-counter-v0.3.0...character-counter-v0.4.0) (2026-12-22)
+
+
+### 新機能
+
+* 最も長い行の文字数を表示する ([#11](https://github.com/kitta81/character-counter/issues/11)) ([2b2f7ce](https://github.com/kitta81/character-counter/commit/2b2f7cebc14aa9dacb96cf67e283e4d74656c9f8))
+* 空白・改行を除く文字数を強調表示する ([#8](https://github.com/kitta81/character-counter/issues/8)) ([d26b588](https://github.com/kitta81/character-counter/commit/d26b588124494f3dabea54444d4930bd4696e871))
+
 ## [0.3.0](https://github.com/kitta81/character-counter/compare/character-counter-v0.2.0...character-counter-v0.3.0) (2026-12-20)
 
 
