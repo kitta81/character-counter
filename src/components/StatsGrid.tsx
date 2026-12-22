@@ -56,13 +56,9 @@ export function StatsGrid({ stats, manuscriptSize }: StatsGridProps) {
           withBorder
           p="md"
           radius="md"
-          style={
-            item.highlighted
-              ? { borderWidth: 2, borderColor: 'var(--mantine-color-blue-6)' }
-              : undefined
-          }
+          bd={item.highlighted ? '2px solid blue.6' : undefined}
         >
-          <Group gap="xs" wrap="nowrap">
+          <Group gap="xs">
             <Text
               size="sm"
               c={item.highlighted ? undefined : 'dimmed'}
@@ -78,11 +74,9 @@ export function StatsGrid({ stats, manuscriptSize }: StatsGridProps) {
           </Group>
           <Text
             fw={700}
-            style={{
-              fontSize: item.highlighted ? '2rem' : '1.5rem',
-              lineHeight: 1.2,
-              fontVariantNumeric: 'tabular-nums',
-            }}
+            fz={item.highlighted ? '2rem' : '1.5rem'}
+            lh={1.2}
+            style={{ fontVariantNumeric: 'tabular-nums' }}
             aria-label={item.label}
           >
             {item.value}
