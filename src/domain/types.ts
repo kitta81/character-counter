@@ -32,4 +32,6 @@ export interface TextStats {
   manuscriptSheetsExact: number;
   /** 読了時間の目安（秒。空白・改行を除く文字数を1分あたり600字で換算し切り上げ。空は0） */
   readingTimeSeconds: number;
+  /** 最も長い行の文字数（空白含む・改行除く、コードポイント単位。空テキストは0） */
+  longestLineCharacters: number;
 }
