@@ -91,4 +91,14 @@ describe('App', () => {
     expect(screen.getByLabelText('原稿用紙換算（200字詰め）')).toBeInTheDocument();
     expect(screen.getByLabelText('テキスト')).toHaveValue('');
   });
+  it('空白・改行を除く文字数だけが注目バッジ付きで大きく表示される', async () => {
+    const user = userEvent.setup({ delay: null });
+    render(<App />);
+    expect(screen.getAllByText('注目')).toHaveLength(1);
+    const highlighted = screen.getByLabelText('文字数（空白・改行除く）');
+    const normal = screen.getByLabelText('文字数（空白・改行含む）');
+    expect(highlighted.style.fontSize).not.toBe(normal.style.fontSize);
+    await user.type(screen.getByLabelText('テキスト'), 'a b');
+    expect(highlighted).toHaveTextContent('2字');
+  });
 });

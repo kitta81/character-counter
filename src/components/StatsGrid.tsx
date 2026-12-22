@@ -1,4 +1,4 @@
-import { Paper, SimpleGrid, Text } from '@mantine/core';
+import { Badge, Group, Paper, SimpleGrid, Text } from '@mantine/core';
 import type { ManuscriptSize, TextStats } from '../domain/types';
 
 interface StatsGridProps {
@@ -10,6 +10,8 @@ interface StatItem {
   label: string;
   value: string;
   note?: string;
+  // 最もよく見られる項目（空白・改行を除く文字数）を強調表示する
+  highlighted?: boolean;
 }
 
 function formatReadingTime(totalSeconds: number): string {
@@ -23,7 +25,11 @@ function formatReadingTime(totalSeconds: number): string {
 export function StatsGrid({ stats, manuscriptSize }: StatsGridProps) {
   const items: StatItem[] = [
     { label: '文字数（空白・改行含む）', value: `${stats.characters}字` },
-    { label: '文字数（空白・改行除く）', value: `${stats.charactersWithoutWhitespace}字` },
+    {
+      label: '文字数（空白・改行除く）',
+      value: `${stats.charactersWithoutWhitespace}字`,
+      highlighted: true,
+    },
     { label: '文字数（改行のみ除く）', value: `${stats.charactersWithoutLineBreaks}字` },
     { label: '行数', value: `${stats.lines}行`, note: `空行を除く ${stats.nonEmptyLines}行` },
     { label: '段落数', value: `${stats.paragraphs}段落` },
@@ -45,13 +51,32 @@ export function StatsGrid({ stats, manuscriptSize }: StatsGridProps) {
   return (
     <SimpleGrid cols={{ base: 2, sm: 3 }} spacing="sm" aria-label="集計結果">
       {items.map((item) => (
-        <Paper key={item.label} withBorder p="md" radius="md">
-          <Text size="sm" c="dimmed">
-            {item.label}
-          </Text>
+        <Paper
+          key={item.label}
+          withBorder
+          p="md"
+          radius="md"
+          bd={item.highlighted ? '2px solid blue.6' : undefined}
+        >
+          <Group gap="xs">
+            <Text
+              size="sm"
+              c={item.highlighted ? undefined : 'dimmed'}
+              fw={item.highlighted ? 700 : undefined}
+            >
+              {item.label}
+            </Text>
+            {item.highlighted ? (
+              <Badge size="xs" variant="filled">
+                注目
+              </Badge>
+            ) : null}
+          </Group>
           <Text
             fw={700}
-            style={{ fontSize: '1.5rem', lineHeight: 1.2, fontVariantNumeric: 'tabular-nums' }}
+            fz={item.highlighted ? '2rem' : '1.5rem'}
+            lh={1.2}
+            style={{ fontVariantNumeric: 'tabular-nums' }}
             aria-label={item.label}
           >
             {item.value}
