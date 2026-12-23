@@ -34,4 +34,6 @@ export interface TextStats {
   readingTimeSeconds: number;
   /** 最も長い行の文字数（空白含む・改行除く、コードポイント単位。空テキストは0） */
   longestLineCharacters: number;
+  /** 現在の原稿用紙の枚が満杯になるまでの残り文字数（空は1枚分、ちょうど満杯は0） */
+  manuscriptRemainingCharacters: number;
 }
