@@ -123,3 +123,17 @@ describe('App 原稿用紙の残り文字数', () => {
     expect(screen.getByText(/あと397字で満杯/)).toBeInTheDocument();
   });
 });
+
+describe('App 頻出文字トップ5', () => {
+  beforeEach(() => {
+    localStorage.clear();
+  });
+
+  it('頻出文字が回数付きで表示され、空のときはダッシュになる', async () => {
+    const user = userEvent.setup({ delay: null });
+    render(<App />);
+    expect(screen.getByLabelText('頻出文字トップ5')).toHaveTextContent('—');
+    await user.type(screen.getByLabelText('テキスト'), 'あああいいう');
+    expect(screen.getByLabelText('頻出文字トップ5')).toHaveTextContent('あ（3回）、い（2回）、う（1回）');
+  });
+});
