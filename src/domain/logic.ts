@@ -42,7 +42,7 @@ export function countText(text: string, manuscriptSize: ManuscriptSize): TextSta
   );
 
   const frequency = new Map<string, number>();
-  for (const ch of Array.from(text)) {
+  for (const ch of text) {
     if (!WHITESPACE.test(ch)) frequency.set(ch, (frequency.get(ch) ?? 0) + 1);
   }
   // Mapは挿入順を保ち、sortは安定なので、同数は先に現れた文字が先に並ぶ
