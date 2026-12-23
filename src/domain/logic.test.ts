@@ -18,6 +18,7 @@ describe('countText', () => {
       readingTimeSeconds: 0,
       longestLineCharacters: 0,
       manuscriptRemainingCharacters: 400,
+      frequentCharacters: [],
     });
   });
 
@@ -143,5 +144,29 @@ describe('countText 原稿用紙の残り文字数', () => {
     expect(countText(`${'あ'.repeat(400)}\n`, 400).manuscriptRemainingCharacters).toBe(0);
     expect(countText('', 200).manuscriptRemainingCharacters).toBe(200);
     expect(countText('あ'.repeat(450), 200).manuscriptRemainingCharacters).toBe(150);
+  });
+});
+
+describe('countText 頻出文字トップ5', () => {
+  it('空白・改行を除いた文字の出現回数上位5文字を返す', () => {
+    expect(countText('あああいいう え\nおか', 400).frequentCharacters).toEqual([
+      { character: 'あ', count: 3 },
+      { character: 'い', count: 2 },
+      { character: 'う', count: 1 },
+      { character: 'え', count: 1 },
+      { character: 'お', count: 1 },
+    ]);
+  });
+
+  it('同数の場合は先に現れた文字を先に並べ、絵文字は1文字で数える', () => {
+    expect(countText('baab', 400).frequentCharacters).toEqual([
+      { character: 'b', count: 2 },
+      { character: 'a', count: 2 },
+    ]);
+    expect(countText('😀😀a', 400).frequentCharacters).toEqual([
+      { character: '😀', count: 2 },
+      { character: 'a', count: 1 },
+    ]);
+    expect(countText('  \n　', 400).frequentCharacters).toEqual([]);
   });
 });

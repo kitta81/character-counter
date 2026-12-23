@@ -51,6 +51,14 @@ export function StatsGrid({ stats, manuscriptSize }: StatsGridProps) {
       }`,
     },
     {
+      label: '頻出文字トップ5',
+      value:
+        stats.frequentCharacters.length === 0
+          ? '—'
+          : stats.frequentCharacters.map((f) => `${f.character}（${f.count}回）`).join('、'),
+      note: '空白・改行を除く',
+    },
+    {
       label: '読了時間の目安',
       value: formatReadingTime(stats.readingTimeSeconds),
       note: '1分あたり600字で換算',

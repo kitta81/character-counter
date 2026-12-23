@@ -6,6 +6,12 @@ export interface CounterSettings {
   manuscriptSize: ManuscriptSize;
 }
 
+/** 頻出文字1件分（文字と出現回数）。 */
+export interface FrequentCharacter {
+  character: string;
+  count: number;
+}
+
 /** テキストの集計結果。数え方の定義は spec.md「集計の仕様」を参照。 */
 export interface TextStats {
   /** 文字数（空白・改行を含む、Unicodeコードポイント単位） */
@@ -36,4 +42,6 @@ export interface TextStats {
   longestLineCharacters: number;
   /** 現在の原稿用紙の枚が満杯になるまでの残り文字数（空は1枚分、ちょうど満杯は0） */
   manuscriptRemainingCharacters: number;
+  /** 頻出文字トップ5（空白・改行を除く。同数は先に現れた順。空は空配列） */
+  frequentCharacters: FrequentCharacter[];
 }
