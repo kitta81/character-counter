@@ -17,6 +17,7 @@ describe('countText', () => {
       manuscriptSheetsExact: 0,
       readingTimeSeconds: 0,
       longestLineCharacters: 0,
+      manuscriptRemainingCharacters: 400,
     });
   });
 
@@ -125,5 +126,22 @@ describe('countText 最も長い行', () => {
     expect(countText('ab\r\nabcde\rxy', 400).longestLineCharacters).toBe(5);
     expect(countText('😀😀\na', 400).longestLineCharacters).toBe(2);
     expect(countText('\n\n', 400).longestLineCharacters).toBe(0);
+  });
+});
+
+describe('countText 原稿用紙の残り文字数', () => {
+  it('現在の枚が満杯になるまでの残り文字数を返す', () => {
+    expect(countText('', 400).manuscriptRemainingCharacters).toBe(400);
+    expect(countText('あ', 400).manuscriptRemainingCharacters).toBe(399);
+    expect(countText('あ'.repeat(399), 400).manuscriptRemainingCharacters).toBe(1);
+    expect(countText('あ'.repeat(400), 400).manuscriptRemainingCharacters).toBe(0);
+    expect(countText('あ'.repeat(401), 400).manuscriptRemainingCharacters).toBe(399);
+    expect(countText('あ'.repeat(800), 400).manuscriptRemainingCharacters).toBe(0);
+  });
+
+  it('改行は残り文字数に数えず、200字詰めにも追随する', () => {
+    expect(countText(`${'あ'.repeat(400)}\n`, 400).manuscriptRemainingCharacters).toBe(0);
+    expect(countText('', 200).manuscriptRemainingCharacters).toBe(200);
+    expect(countText('あ'.repeat(450), 200).manuscriptRemainingCharacters).toBe(150);
   });
 });

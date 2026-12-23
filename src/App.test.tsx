@@ -18,6 +18,7 @@ describe('App', () => {
     expect(screen.getByRole('heading', { name: '文字数カウンター' })).toBeInTheDocument();
     expect(screen.getByLabelText('文字数（空白・改行含む）')).toHaveTextContent('0字');
     expect(screen.getByLabelText('原稿用紙換算（400字詰め）')).toHaveTextContent('0枚');
+    expect(screen.getByText(/あと400字で満杯/)).toBeInTheDocument();
     expect(screen.getByLabelText('読了時間の目安')).toHaveTextContent('約0秒');
     expect(screen.getByRole('button', { name: 'コピー' })).toBeDisabled();
     expect(screen.getByRole('button', { name: 'クリア' })).toBeDisabled();
@@ -107,5 +108,18 @@ describe('App', () => {
     expect(screen.getByLabelText('最も長い行の文字数')).toHaveTextContent('0字');
     await user.type(screen.getByLabelText('テキスト'), 'ab{enter}abcd{enter}a');
     expect(screen.getByLabelText('最も長い行の文字数')).toHaveTextContent('4字');
+  });
+});
+
+describe('App 原稿用紙の残り文字数', () => {
+  beforeEach(() => {
+    localStorage.clear();
+  });
+
+  it('入力に応じて残り文字数が更新される', async () => {
+    const user = userEvent.setup({ delay: null });
+    render(<App />);
+    await user.type(screen.getByLabelText('テキスト'), 'あいう');
+    expect(screen.getByText(/あと397字で満杯/)).toBeInTheDocument();
   });
 });
