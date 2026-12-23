@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.5.0](https://github.com/kitta81/character-counter/compare/character-counter-v0.4.0...character-counter-v0.5.0) (2026-12-23)
+
+
+### 新機能
+
+* 原稿用紙換算の残り文字数を表示する ([#13](https://github.com/kitta81/character-counter/issues/13)) ([3a3f89f](https://github.com/kitta81/character-counter/commit/3a3f89f013780e45d78465e1c724b9245f16697b))
+* 頻出文字トップ5を表示する ([#15](https://github.com/kitta81/character-counter/issues/15)) ([7476ccd](https://github.com/kitta81/character-counter/commit/7476ccd898fca8df4408c4a5fce62eacef2a47bd))
+
 ## [0.4.0](https://github.com/kitta81/character-counter/compare/character-counter-v0.3.0...character-counter-v0.4.0) (2026-12-22)
 
 
