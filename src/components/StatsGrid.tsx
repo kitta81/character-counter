@@ -44,7 +44,11 @@ export function StatsGrid({ stats, manuscriptSize }: StatsGridProps) {
     {
       label: `原稿用紙換算（${manuscriptSize}字詰め）`,
       value: `${stats.manuscriptSheets}枚`,
-      note: `約${stats.manuscriptSheetsExact.toFixed(2)}枚分`,
+      note: `約${stats.manuscriptSheetsExact.toFixed(2)}枚分・${
+        stats.manuscriptRemainingCharacters === 0
+          ? 'ちょうど満杯'
+          : `あと${stats.manuscriptRemainingCharacters}字で満杯`
+      }`,
     },
     {
       label: '読了時間の目安',

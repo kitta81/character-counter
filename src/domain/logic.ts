@@ -49,6 +49,10 @@ export function countText(text: string, manuscriptSize: ManuscriptSize): TextSta
     withoutLineBreaks === 0 ? 0 : Math.ceil(withoutLineBreaks / manuscriptSize);
   const manuscriptSheetsExact =
     withoutLineBreaks === 0 ? 0 : Math.round((withoutLineBreaks / manuscriptSize) * 100) / 100;
+  const manuscriptRemainingCharacters =
+    withoutLineBreaks === 0
+      ? manuscriptSize
+      : (manuscriptSize - (withoutLineBreaks % manuscriptSize)) % manuscriptSize;
 
   return {
     characters,
@@ -64,6 +68,7 @@ export function countText(text: string, manuscriptSize: ManuscriptSize): TextSta
     manuscriptSheetsExact,
     readingTimeSeconds: Math.ceil((withoutWhitespace / READING_CHARS_PER_MINUTE) * 60),
     longestLineCharacters,
+    manuscriptRemainingCharacters,
   };
 }
 
