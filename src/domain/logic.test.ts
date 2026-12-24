@@ -21,6 +21,7 @@ describe('countText', () => {
       frequentCharacters: [],
       lineCharacterCounts: [],
       averageLineCharacters: 0,
+      characterTypes: { hiragana: 0, katakana: 0, kanji: 0, alphanumeric: 0 },
     });
   });
 
@@ -193,5 +194,27 @@ describe('countText 平均行長', () => {
     expect(countText('ab\n\ncd', 400).averageLineCharacters).toBeCloseTo(4 / 3);
     expect(countText('単一行', 400).averageLineCharacters).toBe(3);
     expect(countText('\n', 400).averageLineCharacters).toBe(0);
+  });
+});
+
+describe('countText 文字種内訳', () => {
+  it('ひらがな・カタカナ・漢字・英数字を数える', () => {
+    expect(countText('あいうアイ漢字々〇ab12', 400).characterTypes).toEqual({
+      hiragana: 3,
+      katakana: 2,
+      kanji: 4,
+      alphanumeric: 4,
+    });
+    expect(countText('Ａｂ１２', 400).characterTypes.alphanumeric).toBe(4);
+  });
+
+  it('長音符と中黒はカタカナに含め、空白・記号・絵文字は数えない', () => {
+    expect(countText('カタカナー・', 400).characterTypes.katakana).toBe(6);
+    expect(countText('あ 。、😀\n', 400).characterTypes).toEqual({
+      hiragana: 1,
+      katakana: 0,
+      kanji: 0,
+      alphanumeric: 0,
+    });
   });
 });

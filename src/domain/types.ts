@@ -7,6 +7,14 @@ export interface CounterSettings {
 }
 
 /** 頻出文字1件分（文字と出現回数）。 */
+/** 文字種内訳（空白・記号・絵文字はどれにも数えない）。 */
+export interface CharacterTypeCounts {
+  hiragana: number;
+  katakana: number;
+  kanji: number;
+  alphanumeric: number;
+}
+
 export interface FrequentCharacter {
   character: string;
   count: number;
@@ -48,4 +56,6 @@ export interface TextStats {
   lineCharacterCounts: number[];
   /** 平均行長（改行を除いた文字数÷行数。丸めは表示側で行う。空テキストは0） */
   averageLineCharacters: number;
+  /** 文字種内訳（ひらがな・カタカナ・漢字・英数字） */
+  characterTypes: CharacterTypeCounts;
 }
