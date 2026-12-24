@@ -36,10 +36,8 @@ export function countText(text: string, manuscriptSize: ManuscriptSize): TextSta
           .split(/(?:\r\n|\r|\n)[ \t\u3000]*(?:\r\n|\r|\n)/)
           .filter((block) => block.trim() !== '').length;
 
-  const longestLineCharacters = lineList.reduce(
-    (max, line) => Math.max(max, countCodePoints(line)),
-    0,
-  );
+  const lineCharacterCounts = lineList.map((line) => countCodePoints(line));
+  const longestLineCharacters = lineCharacterCounts.reduce((max, count) => Math.max(max, count), 0);
 
   const frequency = new Map<string, number>();
   for (const ch of text) {
@@ -80,6 +78,7 @@ export function countText(text: string, manuscriptSize: ManuscriptSize): TextSta
     longestLineCharacters,
     manuscriptRemainingCharacters,
     frequentCharacters,
+    lineCharacterCounts,
   };
 }
 

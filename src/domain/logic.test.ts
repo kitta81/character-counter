@@ -19,6 +19,7 @@ describe('countText', () => {
       longestLineCharacters: 0,
       manuscriptRemainingCharacters: 400,
       frequentCharacters: [],
+      lineCharacterCounts: [],
     });
   });
 
@@ -168,5 +169,18 @@ describe('countText 頻出文字トップ5', () => {
       { character: 'a', count: 1 },
     ]);
     expect(countText('  \n　', 400).frequentCharacters).toEqual([]);
+  });
+});
+
+describe('countText 行ごとの文字数', () => {
+  it('各行の文字数を順に返す（空白含む・改行除く）', () => {
+    expect(countText('ab\nabcd\na', 400).lineCharacterCounts).toEqual([2, 4, 1]);
+    expect(countText('a b\n\ncd', 400).lineCharacterCounts).toEqual([3, 0, 2]);
+    expect(countText('単一行', 400).lineCharacterCounts).toEqual([3]);
+  });
+
+  it('改行の種類によらず、絵文字は1文字で数える', () => {
+    expect(countText('ab\r\n😀😀\rxy', 400).lineCharacterCounts).toEqual([2, 2, 2]);
+    expect(countText('\n', 400).lineCharacterCounts).toEqual([0, 0]);
   });
 });

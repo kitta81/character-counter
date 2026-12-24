@@ -44,4 +44,6 @@ export interface TextStats {
   manuscriptRemainingCharacters: number;
   /** 頻出文字トップ5（空白・改行を除く。同数は先に現れた順。空は空配列） */
   frequentCharacters: FrequentCharacter[];
+  /** 行ごとの文字数（空白含む・改行除く、コードポイント単位。空テキストは空配列） */
+  lineCharacterCounts: number[];
 }

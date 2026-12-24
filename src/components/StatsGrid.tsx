@@ -37,6 +37,14 @@ export function StatsGrid({ stats, manuscriptSize }: StatsGridProps) {
       note: '空白含む・改行除く',
     },
     { label: '行数', value: `${stats.lines}行`, note: `空行を除く ${stats.nonEmptyLines}行` },
+    {
+      label: '行ごとの文字数',
+      value:
+        stats.lineCharacterCounts.length === 0
+          ? '—'
+          : stats.lineCharacterCounts.map((count, i) => `${i + 1}行目: ${count}字`).join('、'),
+      note: '空白含む・改行除く',
+    },
     { label: '段落数', value: `${stats.paragraphs}段落` },
     { label: '単語数（英単語・数字）', value: `${stats.words}語` },
     { label: '文の数', value: `${stats.sentences}文` },
