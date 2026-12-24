@@ -79,6 +79,7 @@ export function countText(text: string, manuscriptSize: ManuscriptSize): TextSta
     manuscriptRemainingCharacters,
     frequentCharacters,
     lineCharacterCounts,
+    averageLineCharacters: lineList.length === 0 ? 0 : withoutLineBreaks / lineList.length,
   };
 }
 

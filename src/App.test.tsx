@@ -111,6 +111,13 @@ describe('App', () => {
       '1行目: 2字、2行目: 4字、3行目: 1字',
     );
   });
+  it('平均行長が表示される', async () => {
+    const user = userEvent.setup({ delay: null });
+    render(<App />);
+    expect(screen.getByLabelText('平均行長')).toHaveTextContent('0.0字');
+    await user.type(screen.getByLabelText('テキスト'), 'abcd{enter}ab');
+    expect(screen.getByLabelText('平均行長')).toHaveTextContent('3.0字');
+  });
   it('最も長い行の文字数が表示される', async () => {
     const user = userEvent.setup({ delay: null });
     render(<App />);

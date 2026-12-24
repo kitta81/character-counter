@@ -45,6 +45,11 @@ export function StatsGrid({ stats, manuscriptSize }: StatsGridProps) {
           : stats.lineCharacterCounts.map((count, i) => `${i + 1}行目: ${count}字`).join('、'),
       note: '空白含む・改行除く',
     },
+    {
+      label: '平均行長',
+      value: `${stats.averageLineCharacters.toFixed(1)}字`,
+      note: '改行除く文字数÷行数',
+    },
     { label: '段落数', value: `${stats.paragraphs}段落` },
     { label: '単語数（英単語・数字）', value: `${stats.words}語` },
     { label: '文の数', value: `${stats.sentences}文` },
