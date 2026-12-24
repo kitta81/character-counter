@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.6.0](https://github.com/kitta81/character-counter/compare/character-counter-v0.5.0...character-counter-v0.6.0) (2026-12-24)
+
+
+### 新機能
+
+* 平均行長を表示する ([#21](https://github.com/kitta81/character-counter/issues/21)) ([c51cece](https://github.com/kitta81/character-counter/commit/c51cecec23bfd18b1933ef644c49de3d4ff767d5))
+* 文字種内訳（ひらがな・カタカナ・漢字・英数字）を表示する ([#23](https://github.com/kitta81/character-counter/issues/23)) ([d0b8f12](https://github.com/kitta81/character-counter/commit/d0b8f129c9c9715b4e8aab3636b8298804345297))
+* 行ごとの文字数一覧を表示する ([#18](https://github.com/kitta81/character-counter/issues/18)) ([6705649](https://github.com/kitta81/character-counter/commit/670564924daf59963d63006ad289093a4c54d9b6))
+
 ## [0.5.0](https://github.com/kitta81/character-counter/compare/character-counter-v0.4.0...character-counter-v0.5.0) (2026-12-23)
 
 
