@@ -1,4 +1,4 @@
-import type { CounterSettings, ManuscriptSize, TextStats } from './types';
+import type { CharacterTypeCounts, CounterSettings, ManuscriptSize, TextStats } from './types';
 
 export const DEFAULT_SETTINGS: CounterSettings = {
   manuscriptSize: 400,
@@ -11,6 +11,11 @@ const WORD = /[A-Za-z0-9]+(?:['’-][A-Za-z0-9]+)*/g;
 /** 読了時間の目安の換算基準（1分あたりの文字数）。 */
 export const READING_CHARS_PER_MINUTE = 600;
 const SENTENCE_END = /[。！？.!?]+/g;
+const HIRAGANA = /\p{Script=Hiragana}/u;
+// 長音符（ー）と中黒（・）は Script=Katakana ではないため明示的に含める
+const KATAKANA = /[\p{Script=Katakana}ー・]/u;
+const KANJI = /\p{Script=Han}/u;
+const ALPHANUMERIC = /[A-Za-z0-9Ａ-Ｚａ-ｚ０-９]/u;
 
 /** Unicodeコードポイント単位の文字数（サロゲートペアは1文字）。 */
 function countCodePoints(text: string): number {
@@ -49,6 +54,19 @@ export function countText(text: string, manuscriptSize: ManuscriptSize): TextSta
     .sort((a, b) => b.count - a.count)
     .slice(0, 5);
 
+  const characterTypes: CharacterTypeCounts = {
+    hiragana: 0,
+    katakana: 0,
+    kanji: 0,
+    alphanumeric: 0,
+  };
+  for (const ch of text) {
+    if (HIRAGANA.test(ch)) characterTypes.hiragana += 1;
+    else if (KATAKANA.test(ch)) characterTypes.katakana += 1;
+    else if (KANJI.test(ch)) characterTypes.kanji += 1;
+    else if (ALPHANUMERIC.test(ch)) characterTypes.alphanumeric += 1;
+  }
+
   const words = text.match(WORD)?.length ?? 0;
   const sentences = text.match(SENTENCE_END)?.length ?? 0;
   const bytes = new TextEncoder().encode(text).length;
@@ -80,6 +98,7 @@ export function countText(text: string, manuscriptSize: ManuscriptSize): TextSta
     frequentCharacters,
     lineCharacterCounts,
     averageLineCharacters: lineList.length === 0 ? 0 : withoutLineBreaks / lineList.length,
+    characterTypes,
   };
 }
 
