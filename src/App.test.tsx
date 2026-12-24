@@ -118,6 +118,17 @@ describe('App', () => {
     await user.type(screen.getByLabelText('テキスト'), 'abcd{enter}ab');
     expect(screen.getByLabelText('平均行長')).toHaveTextContent('3.0字');
   });
+  it('文字種内訳が表示される', async () => {
+    const user = userEvent.setup({ delay: null });
+    render(<App />);
+    expect(screen.getByLabelText('文字種内訳')).toHaveTextContent(
+      'ひらがな0字、カタカナ0字、漢字0字、英数字0字',
+    );
+    await user.type(screen.getByLabelText('テキスト'), 'あいうアイ漢字ab12');
+    expect(screen.getByLabelText('文字種内訳')).toHaveTextContent(
+      'ひらがな3字、カタカナ2字、漢字2字、英数字4字',
+    );
+  });
   it('最も長い行の文字数が表示される', async () => {
     const user = userEvent.setup({ delay: null });
     render(<App />);
