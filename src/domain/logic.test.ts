@@ -199,10 +199,10 @@ describe('countText 平均行長', () => {
 
 describe('countText 文字種内訳', () => {
   it('ひらがな・カタカナ・漢字・英数字を数える', () => {
-    expect(countText('あいうアイ漢字ab12', 400).characterTypes).toEqual({
+    expect(countText('あいうアイ漢字々〇ab12', 400).characterTypes).toEqual({
       hiragana: 3,
       katakana: 2,
-      kanji: 2,
+      kanji: 4,
       alphanumeric: 4,
     });
     expect(countText('Ａｂ１２', 400).characterTypes.alphanumeric).toBe(4);
