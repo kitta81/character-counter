@@ -20,6 +20,7 @@ describe('countText', () => {
       manuscriptRemainingCharacters: 400,
       frequentCharacters: [],
       lineCharacterCounts: [],
+      averageLineCharacters: 0,
     });
   });
 
@@ -182,5 +183,15 @@ describe('countText 行ごとの文字数', () => {
   it('改行の種類によらず、絵文字は1文字で数える', () => {
     expect(countText('ab\r\n😀😀\rxy', 400).lineCharacterCounts).toEqual([2, 2, 2]);
     expect(countText('\n', 400).lineCharacterCounts).toEqual([0, 0]);
+  });
+});
+
+describe('countText 平均行長', () => {
+  it('改行を除いた文字数を空行を含む行数で割り、小数第1位まで返す', () => {
+    expect(countText('abcd\nab', 400).averageLineCharacters).toBe(3);
+    expect(countText('abc\na', 400).averageLineCharacters).toBe(2);
+    expect(countText('ab\n\ncd', 400).averageLineCharacters).toBe(1.3);
+    expect(countText('単一行', 400).averageLineCharacters).toBe(3);
+    expect(countText('\n', 400).averageLineCharacters).toBe(0);
   });
 });
