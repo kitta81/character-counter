@@ -102,6 +102,15 @@ describe('App', () => {
     await user.type(screen.getByLabelText('テキスト'), 'a b');
     expect(highlighted).toHaveTextContent('2字');
   });
+  it('行ごとの文字数一覧が表示される', async () => {
+    const user = userEvent.setup({ delay: null });
+    render(<App />);
+    expect(screen.getByLabelText('行ごとの文字数')).toHaveTextContent('—');
+    await user.type(screen.getByLabelText('テキスト'), 'ab{enter}abcd{enter}a');
+    expect(screen.getByLabelText('行ごとの文字数')).toHaveTextContent(
+      '1行目: 2字、2行目: 4字、3行目: 1字',
+    );
+  });
   it('最も長い行の文字数が表示される', async () => {
     const user = userEvent.setup({ delay: null });
     render(<App />);
