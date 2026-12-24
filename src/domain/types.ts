@@ -46,6 +46,6 @@ export interface TextStats {
   frequentCharacters: FrequentCharacter[];
   /** 行ごとの文字数（空白含む・改行除く、コードポイント単位。空テキストは空配列） */
   lineCharacterCounts: number[];
-  /** 平均行長（改行を除いた文字数÷行数、小数第1位まで。空テキストは0） */
+  /** 平均行長（改行を除いた文字数÷行数。丸めは表示側で行う。空テキストは0） */
   averageLineCharacters: number;
 }

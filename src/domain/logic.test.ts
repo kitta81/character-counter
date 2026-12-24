@@ -187,10 +187,10 @@ describe('countText 行ごとの文字数', () => {
 });
 
 describe('countText 平均行長', () => {
-  it('改行を除いた文字数を空行を含む行数で割り、小数第1位まで返す', () => {
+  it('改行を除いた文字数を空行を含む行数で割った値を返す（丸めは表示側）', () => {
     expect(countText('abcd\nab', 400).averageLineCharacters).toBe(3);
     expect(countText('abc\na', 400).averageLineCharacters).toBe(2);
-    expect(countText('ab\n\ncd', 400).averageLineCharacters).toBe(1.3);
+    expect(countText('ab\n\ncd', 400).averageLineCharacters).toBeCloseTo(4 / 3);
     expect(countText('単一行', 400).averageLineCharacters).toBe(3);
     expect(countText('\n', 400).averageLineCharacters).toBe(0);
   });
