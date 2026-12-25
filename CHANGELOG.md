@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.7.0](https://github.com/kitta81/character-counter/compare/character-counter-v0.6.0...character-counter-v0.7.0) (2026-12-25)
+
+
+### 新機能
+
+* 数字の文字数表示を追加する ([#28](https://github.com/kitta81/character-counter/issues/28)) ([2b9e643](https://github.com/kitta81/character-counter/commit/2b9e643cbe90d32d956d79fb8590349e5069c4e2))
+* 空行数の表示を追加する ([#25](https://github.com/kitta81/character-counter/issues/25)) ([53fcdf2](https://github.com/kitta81/character-counter/commit/53fcdf2c51dd083eb4642df514c8306ae42fc45c))
+
 ## [0.6.0](https://github.com/kitta81/character-counter/compare/character-counter-v0.5.0...character-counter-v0.6.0) (2026-12-24)
 
 
