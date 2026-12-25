@@ -9,6 +9,7 @@ describe('countText', () => {
       charactersWithoutLineBreaks: 0,
       lines: 0,
       nonEmptyLines: 0,
+      emptyLines: 0,
       paragraphs: 0,
       words: 0,
       sentences: 0,
@@ -216,5 +217,21 @@ describe('countText 文字種内訳', () => {
       kanji: 0,
       alphanumeric: 0,
     });
+  });
+});
+
+describe('countText 空行数', () => {
+  it('空行と空白だけの行を空行として数える', () => {
+    const stats = countText('一行目\n二行目\n\n三行目\n   \n四行目', 400);
+    expect(stats.emptyLines).toBe(2);
+    expect(stats.lines).toBe(stats.nonEmptyLines + stats.emptyLines);
+  });
+
+  it('空テキストは0、末尾改行で生じる行も空行として数える', () => {
+    expect(countText('', 400).emptyLines).toBe(0);
+    expect(countText('a\n', 400).emptyLines).toBe(1);
+    expect(countText('\n\n', 400).emptyLines).toBe(3);
+    expect(countText('  \n　\n', 400).emptyLines).toBe(3);
+    expect(countText('abc', 400).emptyLines).toBe(0);
   });
 });
