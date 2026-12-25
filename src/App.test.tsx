@@ -137,6 +137,13 @@ describe('App', () => {
     expect(screen.getByLabelText('行数')).toHaveTextContent('3行');
     expect(screen.getByText(/空行を除く 2行・空行 1行/)).toBeInTheDocument();
   });
+  it('数字の文字数が表示される', async () => {
+    const user = userEvent.setup({ delay: null });
+    render(<App />);
+    expect(screen.getByLabelText('数字の文字数')).toHaveTextContent('0字');
+    await user.type(screen.getByLabelText('テキスト'), 'ab12３４');
+    expect(screen.getByLabelText('数字の文字数')).toHaveTextContent('4字');
+  });
   it('最も長い行の文字数が表示される', async () => {
     const user = userEvent.setup({ delay: null });
     render(<App />);

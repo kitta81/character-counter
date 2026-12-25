@@ -22,7 +22,7 @@ describe('countText', () => {
       frequentCharacters: [],
       lineCharacterCounts: [],
       averageLineCharacters: 0,
-      characterTypes: { hiragana: 0, katakana: 0, kanji: 0, alphanumeric: 0 },
+      characterTypes: { hiragana: 0, katakana: 0, kanji: 0, alphanumeric: 0, digits: 0 },
     });
   });
 
@@ -205,6 +205,7 @@ describe('countText 文字種内訳', () => {
       katakana: 2,
       kanji: 4,
       alphanumeric: 4,
+      digits: 2,
     });
     expect(countText('Ａｂ１２', 400).characterTypes.alphanumeric).toBe(4);
   });
@@ -216,6 +217,7 @@ describe('countText 文字種内訳', () => {
       katakana: 0,
       kanji: 0,
       alphanumeric: 0,
+      digits: 0,
     });
   });
 });
@@ -233,5 +235,19 @@ describe('countText 空行数', () => {
     expect(countText('\n\n', 400).emptyLines).toBe(3);
     expect(countText('  \n　\n', 400).emptyLines).toBe(3);
     expect(countText('abc', 400).emptyLines).toBe(0);
+  });
+});
+
+describe('countText 数字の文字数', () => {
+  it('半角・全角の数字を数え、英数字にも含まれる', () => {
+    const stats = countText('ab12３４', 400);
+    expect(stats.characterTypes.digits).toBe(4);
+    expect(stats.characterTypes.alphanumeric).toBe(6);
+  });
+
+  it('漢数字は数字に数えず、空テキストは0', () => {
+    expect(countText('〇一二三', 400).characterTypes.digits).toBe(0);
+    expect(countText('', 400).characterTypes.digits).toBe(0);
+    expect(countText('あいう', 400).characterTypes.digits).toBe(0);
   });
 });
