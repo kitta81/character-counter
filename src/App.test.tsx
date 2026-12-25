@@ -129,6 +129,14 @@ describe('App', () => {
       'ひらがな3字、カタカナ2字、漢字2字、英数字4字',
     );
   });
+  it('行数カードに空行数が表示される', async () => {
+    const user = userEvent.setup({ delay: null });
+    render(<App />);
+    expect(screen.getByText(/空行 0行/)).toBeInTheDocument();
+    await user.type(screen.getByLabelText('テキスト'), 'ab{enter}{enter}cd');
+    expect(screen.getByLabelText('行数')).toHaveTextContent('3行');
+    expect(screen.getByText(/空行を除く 2行・空行 1行/)).toBeInTheDocument();
+  });
   it('最も長い行の文字数が表示される', async () => {
     const user = userEvent.setup({ delay: null });
     render(<App />);

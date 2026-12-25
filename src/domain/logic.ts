@@ -36,6 +36,7 @@ export function countText(text: string, manuscriptSize: ManuscriptSize): TextSta
 
   const lineList = text === '' ? [] : text.split(LINE_BREAK);
   const nonEmptyLines = lineList.filter((line) => line.trim() !== '').length;
+  const emptyLines = lineList.length - nonEmptyLines;
   const paragraphs =
     text.trim() === ''
       ? 0
@@ -82,6 +83,7 @@ export function countText(text: string, manuscriptSize: ManuscriptSize): TextSta
     charactersWithoutLineBreaks: withoutLineBreaks,
     lines: lineList.length,
     nonEmptyLines,
+    emptyLines,
     paragraphs,
     words,
     sentences,
