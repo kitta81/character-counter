@@ -32,6 +32,8 @@ export interface TextStats {
   lines: number;
   /** 空でない行の数 */
   nonEmptyLines: number;
+  /** 空行の数（空白だけの行を含む。行数 − 空でない行数） */
+  emptyLines: number;
   /** 段落数（空行で区切られた、空でないまとまりの数） */
   paragraphs: number;
   /** 英単語・数字の単語数 */

@@ -36,7 +36,7 @@ export function StatsGrid({ stats, manuscriptSize }: StatsGridProps) {
       value: `${stats.longestLineCharacters}字`,
       note: '空白含む・改行除く',
     },
-    { label: '行数', value: `${stats.lines}行`, note: `空行を除く ${stats.nonEmptyLines}行` },
+    { label: '行数', value: `${stats.lines}行`, note: `空行を除く ${stats.nonEmptyLines}行・空行 ${stats.emptyLines}行` },
     {
       label: '行ごとの文字数',
       value:
