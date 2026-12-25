@@ -13,6 +13,8 @@ export interface CharacterTypeCounts {
   katakana: number;
   kanji: number;
   alphanumeric: number;
+  /** 数字（半角・全角）の文字数。英数字の内数で、漢数字は含まない */
+  digits: number;
 }
 
 export interface FrequentCharacter {
@@ -58,6 +60,6 @@ export interface TextStats {
   lineCharacterCounts: number[];
   /** 平均行長（改行を除いた文字数÷行数。丸めは表示側で行う。空テキストは0） */
   averageLineCharacters: number;
-  /** 文字種内訳（ひらがな・カタカナ・漢字・英数字） */
+  /** 文字種内訳（ひらがな・カタカナ・漢字・英数字と、その内数の数字） */
   characterTypes: CharacterTypeCounts;
 }

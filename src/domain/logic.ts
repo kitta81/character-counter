@@ -18,6 +18,8 @@ const KATAKANA = /[\p{Script=Katakana}ー・]/gu;
 // カタカナと二重に数えてしまうため使わない
 const KANJI = /\p{Script=Han}/gu;
 const ALPHANUMERIC = /[A-Za-z0-9Ａ-Ｚａ-ｚ０-９]/gu;
+// 数字は半角・全角のみ。漢数字（〇・一など）は漢字として数え、ここには含めない
+const DIGITS = /[0-9０-９]/gu;
 
 /** Unicodeコードポイント単位の文字数（サロゲートペアは1文字）。 */
 function countCodePoints(text: string): number {
@@ -62,6 +64,7 @@ export function countText(text: string, manuscriptSize: ManuscriptSize): TextSta
     katakana: text.match(KATAKANA)?.length ?? 0,
     kanji: text.match(KANJI)?.length ?? 0,
     alphanumeric: text.match(ALPHANUMERIC)?.length ?? 0,
+    digits: text.match(DIGITS)?.length ?? 0,
   };
 
   const words = text.match(WORD)?.length ?? 0;
