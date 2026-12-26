@@ -23,6 +23,7 @@ describe('countText', () => {
       lineCharacterCounts: [],
       averageLineCharacters: 0,
       characterTypes: { hiragana: 0, katakana: 0, kanji: 0, alphanumeric: 0, digits: 0 },
+      lineEndings: { lf: 0, crlf: 0, cr: 0 },
     });
   });
 
@@ -249,5 +250,21 @@ describe('countText 数字の文字数', () => {
     expect(countText('〇一二三', 400).characterTypes.digits).toBe(0);
     expect(countText('', 400).characterTypes.digits).toBe(0);
     expect(countText('あいう', 400).characterTypes.digits).toBe(0);
+  });
+});
+
+describe('countText 改行コード', () => {
+  it('LFのみ・CRLFのみ・CRのみを数える（CRLFは二重に数えない）', () => {
+    expect(countText('a\nb\nc', 400).lineEndings).toEqual({ lf: 2, crlf: 0, cr: 0 });
+    expect(countText('a\r\nb\r\nc', 400).lineEndings).toEqual({ lf: 0, crlf: 2, cr: 0 });
+    expect(countText('a\rb\rc', 400).lineEndings).toEqual({ lf: 0, crlf: 0, cr: 2 });
+  });
+
+  it('混在した改行コードを種類ごとに数える', () => {
+    expect(countText('a\nb\r\nc\rd\n', 400).lineEndings).toEqual({ lf: 2, crlf: 1, cr: 1 });
+  });
+
+  it('改行が無ければすべて0になる', () => {
+    expect(countText('abc', 400).lineEndings).toEqual({ lf: 0, crlf: 0, cr: 0 });
   });
 });
