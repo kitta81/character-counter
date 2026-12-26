@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.8.0](https://github.com/kitta81/character-counter/compare/character-counter-v0.7.0...character-counter-v0.8.0) (2026-12-26)
+
+
+### 新機能
+
+* 改行コード（LF/CRLF）の表示を追加する ([#30](https://github.com/kitta81/character-counter/issues/30)) ([039add2](https://github.com/kitta81/character-counter/commit/039add217d55a84a7a64a23104fb4c207ff125c1))
+
 ## [0.7.0](https://github.com/kitta81/character-counter/compare/character-counter-v0.6.0...character-counter-v0.7.0) (2026-12-25)
 
 
