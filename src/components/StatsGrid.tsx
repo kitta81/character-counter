@@ -29,9 +29,10 @@ function formatLineEndings(lineEndings: LineEndingCounts): { value: string; note
       ['CR', lineEndings.cr],
     ] as const
   ).filter(([, count]) => count > 0);
-  if (present.length === 0) return { value: '—', note: '改行なし' };
+  const first = present[0];
+  if (!first) return { value: '—', note: '改行なし' };
   const note = present.map(([name, count]) => `${name} ${count}件`).join('・');
-  return { value: present.length === 1 ? present[0][0] : '混在', note };
+  return { value: present.length === 1 ? first[0] : '混在', note };
 }
 
 /** 集計結果の一覧表示。数え方の定義は spec.md「集計の仕様」参照。 */
