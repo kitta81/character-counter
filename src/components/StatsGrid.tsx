@@ -1,5 +1,5 @@
 import { Badge, Group, Paper, SimpleGrid, Text } from '@mantine/core';
-import type { ManuscriptSize, TextStats } from '../domain/types';
+import type { LineEndingCounts, ManuscriptSize, TextStats } from '../domain/types';
 
 interface StatsGridProps {
   stats: TextStats;
@@ -19,6 +19,20 @@ function formatReadingTime(totalSeconds: number): string {
   const minutes = Math.floor(totalSeconds / 60);
   const seconds = totalSeconds % 60;
   return seconds === 0 ? `約${minutes}分` : `約${minutes}分${seconds}秒`;
+}
+
+function formatLineEndings(lineEndings: LineEndingCounts): { value: string; note: string } {
+  const present = (
+    [
+      ['LF', lineEndings.lf],
+      ['CRLF', lineEndings.crlf],
+      ['CR', lineEndings.cr],
+    ] as const
+  ).filter(([, count]) => count > 0);
+  const first = present[0];
+  if (!first) return { value: '—', note: '改行なし' };
+  const note = present.map(([name, count]) => `${name} ${count}件`).join('・');
+  return { value: present.length === 1 ? first[0] : '混在', note };
 }
 
 /** 集計結果の一覧表示。数え方の定義は spec.md「集計の仕様」参照。 */
@@ -49,6 +63,10 @@ export function StatsGrid({ stats, manuscriptSize }: StatsGridProps) {
       label: '平均行長',
       value: `${stats.averageLineCharacters.toFixed(1)}字`,
       note: '改行除く文字数÷行数',
+    },
+    {
+      label: '改行コード',
+      ...formatLineEndings(stats.lineEndings),
     },
     {
       label: '文字種内訳',

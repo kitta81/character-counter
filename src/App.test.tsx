@@ -144,6 +144,15 @@ describe('App', () => {
     await user.type(screen.getByLabelText('テキスト'), 'ab12３４');
     expect(screen.getByLabelText('数字の文字数')).toHaveTextContent('4字');
   });
+  it('改行コードが表示される', async () => {
+    const user = userEvent.setup({ delay: null });
+    render(<App />);
+    expect(screen.getByLabelText('改行コード')).toHaveTextContent('—');
+    expect(screen.getByText('改行なし')).toBeInTheDocument();
+    await user.type(screen.getByLabelText('テキスト'), 'ab{enter}cd{enter}ef');
+    expect(screen.getByLabelText('改行コード')).toHaveTextContent('LF');
+    expect(screen.getByText('LF 2件')).toBeInTheDocument();
+  });
   it('最も長い行の文字数が表示される', async () => {
     const user = userEvent.setup({ delay: null });
     render(<App />);

@@ -1,4 +1,10 @@
-import type { CharacterTypeCounts, CounterSettings, ManuscriptSize, TextStats } from './types';
+import type {
+  CharacterTypeCounts,
+  CounterSettings,
+  LineEndingCounts,
+  ManuscriptSize,
+  TextStats,
+} from './types';
 
 export const DEFAULT_SETTINGS: CounterSettings = {
   manuscriptSize: 400,
@@ -67,6 +73,13 @@ export function countText(text: string, manuscriptSize: ManuscriptSize): TextSta
     digits: text.match(DIGITS)?.length ?? 0,
   };
 
+  const lineEndings: LineEndingCounts = { lf: 0, crlf: 0, cr: 0 };
+  for (const match of text.match(/\r\n|\r|\n/g) ?? []) {
+    if (match === '\r\n') lineEndings.crlf += 1;
+    else if (match === '\r') lineEndings.cr += 1;
+    else lineEndings.lf += 1;
+  }
+
   const words = text.match(WORD)?.length ?? 0;
   const sentences = text.match(SENTENCE_END)?.length ?? 0;
   const bytes = new TextEncoder().encode(text).length;
@@ -100,6 +113,7 @@ export function countText(text: string, manuscriptSize: ManuscriptSize): TextSta
     lineCharacterCounts,
     averageLineCharacters: lineList.length === 0 ? 0 : withoutLineBreaks / lineList.length,
     characterTypes,
+    lineEndings,
   };
 }
 

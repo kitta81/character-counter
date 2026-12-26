@@ -12,6 +12,7 @@ test('入力で集計が更新され、設定は再読み込みしても残る�
   await page.getByLabel('テキスト', { exact: true }).fill('こんにちは。\nHello world!');
   await expect(page.getByLabel('文字数（空白・改行含む）', { exact: true })).toHaveText('19字');
   await expect(page.getByLabel('行数', { exact: true })).toHaveText('2行');
+  await expect(page.getByLabel('改行コード', { exact: true })).toHaveText('LF');
   await expect(page.getByLabel('単語数（英単語・数字）', { exact: true })).toHaveText('2語');
   await expect(page.getByLabel('読了時間の目安', { exact: true })).toHaveText('約2秒');
 
