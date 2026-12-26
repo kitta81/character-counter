@@ -17,6 +17,13 @@ export interface CharacterTypeCounts {
   digits: number;
 }
 
+/** 改行コードの種類ごとの件数（CRLFは1件として数え、LF・CRと二重に数えない）。 */
+export interface LineEndingCounts {
+  lf: number;
+  crlf: number;
+  cr: number;
+}
+
 export interface FrequentCharacter {
   character: string;
   count: number;
@@ -62,4 +69,6 @@ export interface TextStats {
   averageLineCharacters: number;
   /** 文字種内訳（ひらがな・カタカナ・漢字・英数字と、その内数の数字） */
   characterTypes: CharacterTypeCounts;
+  /** 改行コードの種類ごとの件数 */
+  lineEndings: LineEndingCounts;
 }
