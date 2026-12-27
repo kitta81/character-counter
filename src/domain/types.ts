@@ -71,4 +71,6 @@ export interface TextStats {
   characterTypes: CharacterTypeCounts;
   /** 改行コードの種類ごとの件数 */
   lineEndings: LineEndingCounts;
+  /** ひらがな割合（空白・改行を除く文字数に対する百分率、小数第1位まで。空は0） */
+  hiraganaRatio: number;
 }
