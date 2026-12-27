@@ -129,6 +129,13 @@ describe('App', () => {
       'ひらがな3字、カタカナ2字、漢字2字、英数字4字',
     );
   });
+  it('ひらがな割合が表示される', async () => {
+    const user = userEvent.setup({ delay: null });
+    render(<App />);
+    expect(screen.getByLabelText('ひらがな割合')).toHaveTextContent('0.0%');
+    await user.type(screen.getByLabelText('テキスト'), 'あいうアイ漢字ab12');
+    expect(screen.getByLabelText('ひらがな割合')).toHaveTextContent('27.3%');
+  });
   it('行数カードに空行数が表示される', async () => {
     const user = userEvent.setup({ delay: null });
     render(<App />);

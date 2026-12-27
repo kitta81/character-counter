@@ -24,6 +24,7 @@ describe('countText', () => {
       averageLineCharacters: 0,
       characterTypes: { hiragana: 0, katakana: 0, kanji: 0, alphanumeric: 0, digits: 0 },
       lineEndings: { lf: 0, crlf: 0, cr: 0 },
+      hiraganaRatio: 0,
     });
   });
 
@@ -209,6 +210,17 @@ describe('countText 文字種内訳', () => {
       digits: 2,
     });
     expect(countText('Ａｂ１２', 400).characterTypes.alphanumeric).toBe(4);
+  });
+
+  it('ひらがな割合は空白・改行を除く文字数に対する百分率（小数第1位）', () => {
+    // ひらがな3字 / 空白除く11字 = 27.272...% → 27.3
+    expect(countText('あいうアイ漢字ab12', 400).hiraganaRatio).toBe(27.3);
+    expect(countText('あいう', 400).hiraganaRatio).toBe(100);
+    expect(countText('漢字', 400).hiraganaRatio).toBe(0);
+    // 空白・改行は分母に入らない
+    expect(countText('あ 漢\n', 400).hiraganaRatio).toBe(50);
+    expect(countText('', 400).hiraganaRatio).toBe(0);
+    expect(countText('  \n', 400).hiraganaRatio).toBe(0);
   });
 
   it('長音符と中黒はカタカナに含め、空白・記号・絵文字は数えない', () => {
