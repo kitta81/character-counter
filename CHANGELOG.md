@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.9.0](https://github.com/kitta81/character-counter/compare/character-counter-v0.8.0...character-counter-v0.9.0) (2026-12-27)
+
+
+### 新機能
+
+* ひらがな割合を表示する ([#33](https://github.com/kitta81/character-counter/issues/33)) ([e250bb5](https://github.com/kitta81/character-counter/commit/e250bb5f7a036a14e011d6166d8bf434ba477f9a))
+
 ## [0.8.0](https://github.com/kitta81/character-counter/compare/character-counter-v0.7.0...character-counter-v0.8.0) (2026-12-26)
 
 
