@@ -114,6 +114,10 @@ export function countText(text: string, manuscriptSize: ManuscriptSize): TextSta
     averageLineCharacters: lineList.length === 0 ? 0 : withoutLineBreaks / lineList.length,
     characterTypes,
     lineEndings,
+    hiraganaRatio:
+      withoutWhitespace === 0
+        ? 0
+        : Math.round((characterTypes.hiragana / withoutWhitespace) * 1000) / 10,
   };
 }
 
