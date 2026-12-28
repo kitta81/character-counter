@@ -79,4 +79,6 @@ export interface TextStats {
   katakanaRatio: number;
   /** 漢字割合（空白・改行を除く文字数に対する百分率、小数第1位まで。空は0） */
   kanjiRatio: number;
+  /** 空白の割合（改行を除く空白文字数÷改行を除く文字数の百分率、小数第1位まで。改行は分子・分母に入れず、空・改行だけは0） */
+  whitespaceRatio: number;
 }

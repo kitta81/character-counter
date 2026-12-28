@@ -216,3 +216,17 @@ describe('App 頻出文字トップ5', () => {
     expect(screen.getByLabelText('頻出文字トップ5')).toHaveTextContent('あ（3回）、い（2回）、う（1回）');
   });
 });
+
+describe('App 空白の割合', () => {
+  beforeEach(() => {
+    localStorage.clear();
+  });
+
+  it('空白の割合が表示される', async () => {
+    const user = userEvent.setup({ delay: null });
+    render(<App />);
+    expect(screen.getByLabelText('空白の割合')).toHaveTextContent('0.0%');
+    await user.type(screen.getByLabelText('テキスト'), 'a b c');
+    expect(screen.getByLabelText('空白の割合')).toHaveTextContent('40.0%');
+  });
+});
