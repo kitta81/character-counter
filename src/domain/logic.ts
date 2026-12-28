@@ -120,14 +120,14 @@ export function countText(text: string, manuscriptSize: ManuscriptSize): TextSta
     hiraganaRatio: characterRatio(characterTypes.hiragana, withoutWhitespace),
     katakanaRatio: characterRatio(characterTypes.katakana, withoutWhitespace),
     kanjiRatio: characterRatio(characterTypes.kanji, withoutWhitespace),
+    // 空白数（改行除く）= 改行除く文字数 − 空白・改行除く文字数。分母は改行除く文字数
+    whitespaceRatio: characterRatio(withoutLineBreaks - withoutWhitespace, withoutLineBreaks),
   };
 }
 
-/** 空白・改行を除く文字数に対する百分率（小数第1位まで。分母0は0）。 */
-function characterRatio(count: number, totalWithoutWhitespace: number): number {
-  return totalWithoutWhitespace === 0
-    ? 0
-    : Math.round((count / totalWithoutWhitespace) * 1000) / 10;
+/** 分母に対する百分率（小数第1位まで。分母0は0）。 */
+function characterRatio(count: number, total: number): number {
+  return total === 0 ? 0 : Math.round((count / total) * 1000) / 10;
 }
 
 /** 設定を正規化する。未知の値は既定値に寄せる。 */

@@ -327,8 +327,8 @@ describe('countText 改行コード', () => {
 
 describe('countText 空白の割合', () => {
   it('空白・タブ・全角スペースの割合を改行を除く文字数に対して返す（小数第1位）', () => {
-    // 空白3字 / 改行除く8字 = 37.5%
-    expect(countText('a b\tc　d', 400).whitespaceRatio).toBe(37.5);
+    // 空白3字 / 改行除く7字 = 42.857...% → 42.9
+    expect(countText('a b\tc　d', 400).whitespaceRatio).toBe(42.9);
     // 空白1字 / 改行除く3字 = 33.333...% → 33.3
     expect(countText('a b', 400).whitespaceRatio).toBe(33.3);
   });
