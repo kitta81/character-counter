@@ -126,6 +126,7 @@ export function countText(text: string, manuscriptSize: ManuscriptSize): TextSta
     kanjiRatio: characterRatio(characterTypes.kanji, withoutWhitespace),
     // 空白数（改行除く）= 改行除く文字数 − 空白・改行除く文字数。分母は改行除く文字数
     whitespaceRatio: characterRatio(withoutLineBreaks - withoutWhitespace, withoutLineBreaks),
+    lettersRatio: characterRatio(characterTypes.letters, withoutWhitespace),
   };
 }
 

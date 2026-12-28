@@ -104,6 +104,11 @@ export function StatsGrid({ stats, manuscriptSize }: StatsGridProps) {
       note: '半角・全角（数字は含まない）',
     },
     {
+      label: '英字の割合',
+      value: `${stats.lettersRatio.toFixed(1)}%`,
+      note: '空白・改行を除く文字数に対する割合',
+    },
+    {
       label: '記号の文字数',
       value: `${stats.characterTypes.symbols}字`,
       note: '句読点・通貨・数学記号等（中黒・絵文字は含まない）',

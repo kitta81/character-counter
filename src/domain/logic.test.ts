@@ -28,6 +28,7 @@ describe('countText', () => {
       katakanaRatio: 0,
       kanjiRatio: 0,
       whitespaceRatio: 0,
+      lettersRatio: 0,
     });
   });
 
@@ -355,5 +356,21 @@ describe('countText 記号の文字数', () => {
   it('中黒・長音符・絵文字・空白・改行は記号に数えない', () => {
     expect(countText('カタカナ・ー 😀\n★©', 400).characterTypes.symbols).toBe(0);
     expect(countText('', 400).characterTypes.symbols).toBe(0);
+  });
+});
+
+describe('countText 英字の割合', () => {
+  it('英字（半角・全角）の割合を空白・改行を除く文字数に対して返す（小数第1位）', () => {
+    // 英字2字 / 空白除く11字 = 18.181...% → 18.2
+    expect(countText('あいうアイ漢字ab12', 400).lettersRatio).toBe(18.2);
+    expect(countText('abＡｂ', 400).lettersRatio).toBe(100);
+    // 数字・アクセント付き文字は英字に数えない
+    expect(countText('a1é', 400).lettersRatio).toBe(33.3);
+  });
+
+  it('空白・改行は分母に入らず、空・空白だけでは0', () => {
+    expect(countText('a あ\n', 400).lettersRatio).toBe(50);
+    expect(countText('', 400).lettersRatio).toBe(0);
+    expect(countText('  \n', 400).lettersRatio).toBe(0);
   });
 });
