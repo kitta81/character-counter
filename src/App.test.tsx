@@ -136,6 +136,13 @@ describe('App', () => {
     await user.type(screen.getByLabelText('テキスト'), 'あいうアイ漢字ab12');
     expect(screen.getByLabelText('ひらがな割合')).toHaveTextContent('27.3%');
   });
+  it('カタカナ割合が表示される', async () => {
+    const user = userEvent.setup({ delay: null });
+    render(<App />);
+    expect(screen.getByLabelText('カタカナ割合')).toHaveTextContent('0.0%');
+    await user.type(screen.getByLabelText('テキスト'), 'あいうアイ漢字ab12');
+    expect(screen.getByLabelText('カタカナ割合')).toHaveTextContent('18.2%');
+  });
   it('行数カードに空行数が表示される', async () => {
     const user = userEvent.setup({ delay: null });
     render(<App />);
