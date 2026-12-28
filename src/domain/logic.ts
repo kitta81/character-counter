@@ -28,6 +28,9 @@ const ALPHANUMERIC = /[A-Za-z0-9Ａ-Ｚａ-ｚ０-９]/gu;
 const DIGITS = /[0-9０-９]/gu;
 // 英字は半角・全角のみ。アクセント付き文字などは含めない
 const LETTERS = /[A-Za-zＡ-Ｚａ-ｚ]/gu;
+// 記号は句読点（P）と通貨・修飾・数学記号（Sc/Sk/Sm）。中黒（・）はカタカナ側で数えるため除き、
+// 絵文字や★©等のその他の記号（So）は含めない
+const SYMBOLS = /[\p{P}\p{Sc}\p{Sk}\p{Sm}]/gu;
 
 /** Unicodeコードポイント単位の文字数（サロゲートペアは1文字）。 */
 function countCodePoints(text: string): number {
@@ -74,6 +77,7 @@ export function countText(text: string, manuscriptSize: ManuscriptSize): TextSta
     alphanumeric: text.match(ALPHANUMERIC)?.length ?? 0,
     digits: text.match(DIGITS)?.length ?? 0,
     letters: text.match(LETTERS)?.length ?? 0,
+    symbols: (text.match(SYMBOLS) ?? []).filter((ch) => ch !== '・').length,
   };
 
   const lineEndings: LineEndingCounts = { lf: 0, crlf: 0, cr: 0 };

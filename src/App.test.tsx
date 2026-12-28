@@ -230,3 +230,17 @@ describe('App 空白の割合', () => {
     expect(screen.getByLabelText('空白の割合')).toHaveTextContent('40.0%');
   });
 });
+
+describe('App 記号の文字数', () => {
+  beforeEach(() => {
+    localStorage.clear();
+  });
+
+  it('記号の文字数が表示される', async () => {
+    const user = userEvent.setup({ delay: null });
+    render(<App />);
+    expect(screen.getByLabelText('記号の文字数')).toHaveTextContent('0字');
+    await user.type(screen.getByLabelText('テキスト'), 'あ。い！');
+    expect(screen.getByLabelText('記号の文字数')).toHaveTextContent('2字');
+  });
+});

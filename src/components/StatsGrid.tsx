@@ -103,6 +103,11 @@ export function StatsGrid({ stats, manuscriptSize }: StatsGridProps) {
       value: `${stats.characterTypes.letters}字`,
       note: '半角・全角（数字は含まない）',
     },
+    {
+      label: '記号の文字数',
+      value: `${stats.characterTypes.symbols}字`,
+      note: '句読点・通貨・数学記号等（中黒・絵文字は含まない）',
+    },
     { label: '段落数', value: `${stats.paragraphs}段落` },
     { label: '単語数（英単語・数字）', value: `${stats.words}語` },
     { label: '文の数', value: `${stats.sentences}文` },
