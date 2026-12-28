@@ -77,4 +77,6 @@ export interface TextStats {
   hiraganaRatio: number;
   /** カタカナ割合（空白・改行を除く文字数に対する百分率、小数第1位まで。空は0） */
   katakanaRatio: number;
+  /** 漢字割合（空白・改行を除く文字数に対する百分率、小数第1位まで。空は0） */
+  kanjiRatio: number;
 }

@@ -119,6 +119,7 @@ export function countText(text: string, manuscriptSize: ManuscriptSize): TextSta
     lineEndings,
     hiraganaRatio: characterRatio(characterTypes.hiragana, withoutWhitespace),
     katakanaRatio: characterRatio(characterTypes.katakana, withoutWhitespace),
+    kanjiRatio: characterRatio(characterTypes.kanji, withoutWhitespace),
   };
 }
 
