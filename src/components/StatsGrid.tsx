@@ -84,6 +84,11 @@ export function StatsGrid({ stats, manuscriptSize }: StatsGridProps) {
       note: '空白・改行を除く文字数に対する割合',
     },
     {
+      label: '漢字割合',
+      value: `${stats.kanjiRatio.toFixed(1)}%`,
+      note: '空白・改行を除く文字数に対する割合',
+    },
+    {
       label: '数字の文字数',
       value: `${stats.characterTypes.digits}字`,
       note: '半角・全角（漢数字は含まない）',
