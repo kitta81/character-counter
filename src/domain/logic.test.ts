@@ -27,6 +27,7 @@ describe('countText', () => {
       hiraganaRatio: 0,
       katakanaRatio: 0,
       kanjiRatio: 0,
+      whitespaceRatio: 0,
     });
   });
 
@@ -321,5 +322,22 @@ describe('countText 改行コード', () => {
 
   it('改行が無ければすべて0になる', () => {
     expect(countText('abc', 400).lineEndings).toEqual({ lf: 0, crlf: 0, cr: 0 });
+  });
+});
+
+describe('countText 空白の割合', () => {
+  it('空白・タブ・全角スペースの割合を改行を除く文字数に対して返す（小数第1位）', () => {
+    // 空白3字 / 改行除く8字 = 37.5%
+    expect(countText('a b\tc　d', 400).whitespaceRatio).toBe(37.5);
+    // 空白1字 / 改行除く3字 = 33.333...% → 33.3
+    expect(countText('a b', 400).whitespaceRatio).toBe(33.3);
+  });
+
+  it('改行は分子・分母どちらにも入れず、空・改行だけでは0', () => {
+    expect(countText('a b\ncd', 400).whitespaceRatio).toBe(20);
+    expect(countText('a\r\nb\rc', 400).whitespaceRatio).toBe(0);
+    expect(countText('', 400).whitespaceRatio).toBe(0);
+    expect(countText('\n\n', 400).whitespaceRatio).toBe(0);
+    expect(countText('   ', 400).whitespaceRatio).toBe(100);
   });
 });
