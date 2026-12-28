@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.10.0](https://github.com/kitta81/character-counter/compare/character-counter-v0.9.0...character-counter-v0.10.0) (2026-12-28)
+
+
+### 新機能
+
+* カタカナの割合を表示する ([#40](https://github.com/kitta81/character-counter/issues/40)) ([b92cced](https://github.com/kitta81/character-counter/commit/b92cced0268b4838d46a37baf65f083f3ca7365a))
+* 漢字の割合を表示する ([#43](https://github.com/kitta81/character-counter/issues/43)) ([33cba3e](https://github.com/kitta81/character-counter/commit/33cba3e8e80521b101ee78ca5a612c7bf2e82e21))
+* 英字の文字数を表示する ([#36](https://github.com/kitta81/character-counter/issues/36)) ([2dc6392](https://github.com/kitta81/character-counter/commit/2dc6392308027ad48ed8098397eb5dae73932efe))
+
 ## [0.9.0](https://github.com/kitta81/character-counter/compare/character-counter-v0.8.0...character-counter-v0.9.0) (2026-12-27)
 
 
