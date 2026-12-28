@@ -22,7 +22,7 @@ describe('countText', () => {
       frequentCharacters: [],
       lineCharacterCounts: [],
       averageLineCharacters: 0,
-      characterTypes: { hiragana: 0, katakana: 0, kanji: 0, alphanumeric: 0, digits: 0, letters: 0 },
+      characterTypes: { hiragana: 0, katakana: 0, kanji: 0, alphanumeric: 0, digits: 0, letters: 0, symbols: 0 },
       lineEndings: { lf: 0, crlf: 0, cr: 0 },
       hiraganaRatio: 0,
       katakanaRatio: 0,
@@ -339,5 +339,19 @@ describe('countText 空白の割合', () => {
     expect(countText('', 400).whitespaceRatio).toBe(0);
     expect(countText('\n\n', 400).whitespaceRatio).toBe(0);
     expect(countText('   ', 400).whitespaceRatio).toBe(100);
+  });
+});
+
+describe('countText 記号の文字数', () => {
+  it('句読点と通貨・修飾・数学記号を数える', () => {
+    // 。！ + = ¥ の5字
+    expect(countText('こんにちは。世界！a+b=c ¥100', 400).characterTypes.symbols).toBe(5);
+    // 「」（）@#%_ の8字
+    expect(countText('「あ」(い)@#%_', 400).characterTypes.symbols).toBe(8);
+  });
+
+  it('中黒・長音符・絵文字・空白・改行は記号に数えない', () => {
+    expect(countText('カタカナ・ー 😀\n★©', 400).characterTypes.symbols).toBe(0);
+    expect(countText('', 400).characterTypes.symbols).toBe(0);
   });
 });
