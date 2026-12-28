@@ -212,6 +212,7 @@ describe('countText 文字種内訳', () => {
       alphanumeric: 4,
       digits: 2,
       letters: 2,
+      symbols: 0,
     });
     expect(countText('Ａｂ１２', 400).characterTypes.alphanumeric).toBe(4);
   });
@@ -251,7 +252,7 @@ describe('countText 文字種内訳', () => {
     expect(countText('  \n', 400).kanjiRatio).toBe(0);
   });
 
-  it('長音符と中黒はカタカナに含め、空白・記号・絵文字は数えない', () => {
+  it('長音符と中黒はカタカナに含め、空白・絵文字は文字種に数えない（記号は別に数える）', () => {
     expect(countText('カタカナー・', 400).characterTypes.katakana).toBe(6);
     expect(countText('あ 。、😀\n', 400).characterTypes).toEqual({
       hiragana: 1,
@@ -260,6 +261,7 @@ describe('countText 文字種内訳', () => {
       alphanumeric: 0,
       digits: 0,
       letters: 0,
+      symbols: 2, // 。、は記号として数える
     });
   });
 });

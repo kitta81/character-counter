@@ -17,6 +17,8 @@ export interface CharacterTypeCounts {
   digits: number;
   /** 英字（半角・全角）の文字数。英数字の内数で、英字＋数字＝英数字 */
   letters: number;
+  /** 記号の文字数（句読点と通貨・修飾・数学記号。中黒・長音符・絵文字・その他の記号は含まない） */
+  symbols: number;
 }
 
 /** 改行コードの種類ごとの件数（CRLFは1件として数え、LF・CRと二重に数えない）。 */
