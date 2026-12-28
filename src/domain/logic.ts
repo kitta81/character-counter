@@ -117,11 +117,16 @@ export function countText(text: string, manuscriptSize: ManuscriptSize): TextSta
     averageLineCharacters: lineList.length === 0 ? 0 : withoutLineBreaks / lineList.length,
     characterTypes,
     lineEndings,
-    hiraganaRatio:
-      withoutWhitespace === 0
-        ? 0
-        : Math.round((characterTypes.hiragana / withoutWhitespace) * 1000) / 10,
+    hiraganaRatio: characterRatio(characterTypes.hiragana, withoutWhitespace),
+    katakanaRatio: characterRatio(characterTypes.katakana, withoutWhitespace),
   };
+}
+
+/** 空白・改行を除く文字数に対する百分率（小数第1位まで。分母0は0）。 */
+function characterRatio(count: number, totalWithoutWhitespace: number): number {
+  return totalWithoutWhitespace === 0
+    ? 0
+    : Math.round((count / totalWithoutWhitespace) * 1000) / 10;
 }
 
 /** 設定を正規化する。未知の値は既定値に寄せる。 */
