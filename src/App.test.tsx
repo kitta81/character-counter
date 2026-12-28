@@ -244,3 +244,17 @@ describe('App 記号の文字数', () => {
     expect(screen.getByLabelText('記号の文字数')).toHaveTextContent('2字');
   });
 });
+
+describe('App 英字の割合', () => {
+  beforeEach(() => {
+    localStorage.clear();
+  });
+
+  it('英字の割合が表示される', async () => {
+    const user = userEvent.setup({ delay: null });
+    render(<App />);
+    expect(screen.getByLabelText('英字の割合')).toHaveTextContent('0.0%');
+    await user.type(screen.getByLabelText('テキスト'), 'あいうアイ漢字ab12');
+    expect(screen.getByLabelText('英字の割合')).toHaveTextContent('18.2%');
+  });
+});
