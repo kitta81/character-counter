@@ -151,6 +151,13 @@ describe('App', () => {
     await user.type(screen.getByLabelText('テキスト'), 'ab12３４');
     expect(screen.getByLabelText('数字の文字数')).toHaveTextContent('4字');
   });
+  it('英字の文字数が表示される', async () => {
+    const user = userEvent.setup({ delay: null });
+    render(<App />);
+    expect(screen.getByLabelText('英字の文字数')).toHaveTextContent('0字');
+    await user.type(screen.getByLabelText('テキスト'), 'abＡｂ12');
+    expect(screen.getByLabelText('英字の文字数')).toHaveTextContent('4字');
+  });
   it('改行コードが表示される', async () => {
     const user = userEvent.setup({ delay: null });
     render(<App />);

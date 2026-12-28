@@ -15,6 +15,8 @@ export interface CharacterTypeCounts {
   alphanumeric: number;
   /** 数字（半角・全角）の文字数。英数字の内数で、漢数字は含まない */
   digits: number;
+  /** 英字（半角・全角）の文字数。英数字の内数で、英字＋数字＝英数字 */
+  letters: number;
 }
 
 /** 改行コードの種類ごとの件数（CRLFは1件として数え、LF・CRと二重に数えない）。 */
@@ -67,7 +69,7 @@ export interface TextStats {
   lineCharacterCounts: number[];
   /** 平均行長（改行を除いた文字数÷行数。丸めは表示側で行う。空テキストは0） */
   averageLineCharacters: number;
-  /** 文字種内訳（ひらがな・カタカナ・漢字・英数字と、その内数の数字） */
+  /** 文字種内訳（ひらがな・カタカナ・漢字・英数字と、その内数の数字・英字） */
   characterTypes: CharacterTypeCounts;
   /** 改行コードの種類ごとの件数 */
   lineEndings: LineEndingCounts;
