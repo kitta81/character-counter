@@ -50,7 +50,11 @@ export function StatsGrid({ stats, manuscriptSize }: StatsGridProps) {
       value: `${stats.longestLineCharacters}字`,
       note: '空白含む・改行除く',
     },
-    { label: '行数', value: `${stats.lines}行`, note: `空行を除く ${stats.nonEmptyLines}行・空行 ${stats.emptyLines}行` },
+    {
+      label: '行数',
+      value: `${stats.lines}行`,
+      note: `空行を除く ${stats.nonEmptyLines}行・空行 ${stats.emptyLines}行`,
+    },
     {
       label: '行ごとの文字数',
       value:
@@ -99,6 +103,11 @@ export function StatsGrid({ stats, manuscriptSize }: StatsGridProps) {
       note: '半角・全角（漢数字は含まない）',
     },
     {
+      label: '数字の割合',
+      value: `${stats.digitsRatio.toFixed(1)}%`,
+      note: '空白・改行を除く文字数に対する割合',
+    },
+    {
       label: '英字の文字数',
       value: `${stats.characterTypes.letters}字`,
       note: '半角・全角（数字は含まない）',
@@ -113,9 +122,19 @@ export function StatsGrid({ stats, manuscriptSize }: StatsGridProps) {
       value: `${stats.characterTypes.symbols}字`,
       note: '句読点・通貨・数学記号等（中黒・絵文字は含まない）',
     },
+    {
+      label: '絵文字の文字数',
+      value: `${stats.characterTypes.emoji}字`,
+      note: '肌色・異体字セレクタは数えない（国旗は2字）',
+    },
     { label: '段落数', value: `${stats.paragraphs}段落` },
     { label: '単語数（英単語・数字）', value: `${stats.words}語` },
     { label: '文の数', value: `${stats.sentences}文` },
+    {
+      label: '平均文長',
+      value: `${stats.averageSentenceCharacters.toFixed(1)}字`,
+      note: '空白・改行除く文字数÷文の数',
+    },
     { label: 'バイト数（UTF-8）', value: `${stats.bytes}バイト` },
     {
       label: `原稿用紙換算（${manuscriptSize}字詰め）`,

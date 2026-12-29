@@ -213,7 +213,9 @@ describe('App 頻出文字トップ5', () => {
     render(<App />);
     expect(screen.getByLabelText('頻出文字トップ5')).toHaveTextContent('—');
     await user.type(screen.getByLabelText('テキスト'), 'あああいいう');
-    expect(screen.getByLabelText('頻出文字トップ5')).toHaveTextContent('あ（3回）、い（2回）、う（1回）');
+    expect(screen.getByLabelText('頻出文字トップ5')).toHaveTextContent(
+      'あ（3回）、い（2回）、う（1回）',
+    );
   });
 });
 
@@ -256,5 +258,47 @@ describe('App 英字の割合', () => {
     expect(screen.getByLabelText('英字の割合')).toHaveTextContent('0.0%');
     await user.type(screen.getByLabelText('テキスト'), 'あいうアイ漢字ab12');
     expect(screen.getByLabelText('英字の割合')).toHaveTextContent('18.2%');
+  });
+});
+
+describe('App 絵文字の文字数', () => {
+  beforeEach(() => {
+    localStorage.clear();
+  });
+
+  it('絵文字の文字数が表示される', async () => {
+    const user = userEvent.setup({ delay: null });
+    render(<App />);
+    expect(screen.getByLabelText('絵文字の文字数')).toHaveTextContent('0字');
+    await user.type(screen.getByLabelText('テキスト'), '😀👍あ');
+    expect(screen.getByLabelText('絵文字の文字数')).toHaveTextContent('2字');
+  });
+});
+
+describe('App 平均文長', () => {
+  beforeEach(() => {
+    localStorage.clear();
+  });
+
+  it('平均文長が表示される', async () => {
+    const user = userEvent.setup({ delay: null });
+    render(<App />);
+    expect(screen.getByLabelText('平均文長')).toHaveTextContent('0.0字');
+    await user.type(screen.getByLabelText('テキスト'), 'あいう。かき。');
+    expect(screen.getByLabelText('平均文長')).toHaveTextContent('3.5字');
+  });
+});
+
+describe('App 数字の割合', () => {
+  beforeEach(() => {
+    localStorage.clear();
+  });
+
+  it('数字の割合が表示される', async () => {
+    const user = userEvent.setup({ delay: null });
+    render(<App />);
+    expect(screen.getByLabelText('数字の割合')).toHaveTextContent('0.0%');
+    await user.type(screen.getByLabelText('テキスト'), 'あいうアイ漢字ab12');
+    expect(screen.getByLabelText('数字の割合')).toHaveTextContent('18.2%');
   });
 });
