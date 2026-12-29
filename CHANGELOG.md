@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.12.0](https://github.com/kitta81/character-counter/compare/character-counter-v0.11.0...character-counter-v0.12.0) (2026-12-29)
+
+
+### 新機能
+
+* 絵文字の文字数・平均文長・数字の割合を表示 ([#54](https://github.com/kitta81/character-counter/issues/54)) ([8289dec](https://github.com/kitta81/character-counter/commit/8289dec7de0cec6d2896496b3c0eb8735e952ce3))
+
 ## [0.11.0](https://github.com/kitta81/character-counter/compare/character-counter-v0.10.0...character-counter-v0.11.0) (2026-12-28)
 
 
