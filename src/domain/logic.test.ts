@@ -22,13 +22,24 @@ describe('countText', () => {
       frequentCharacters: [],
       lineCharacterCounts: [],
       averageLineCharacters: 0,
-      characterTypes: { hiragana: 0, katakana: 0, kanji: 0, alphanumeric: 0, digits: 0, letters: 0, symbols: 0 },
+      characterTypes: {
+        hiragana: 0,
+        katakana: 0,
+        kanji: 0,
+        alphanumeric: 0,
+        digits: 0,
+        letters: 0,
+        symbols: 0,
+        emoji: 0,
+      },
       lineEndings: { lf: 0, crlf: 0, cr: 0 },
       hiraganaRatio: 0,
       katakanaRatio: 0,
       kanjiRatio: 0,
       whitespaceRatio: 0,
       lettersRatio: 0,
+      digitsRatio: 0,
+      averageSentenceCharacters: 0,
     });
   });
 
@@ -214,6 +225,7 @@ describe('countText 文字種内訳', () => {
       digits: 2,
       letters: 2,
       symbols: 0,
+      emoji: 0,
     });
     expect(countText('Ａｂ１２', 400).characterTypes.alphanumeric).toBe(4);
   });
@@ -263,6 +275,7 @@ describe('countText 文字種内訳', () => {
       digits: 0,
       letters: 0,
       symbols: 2, // 。、は記号として数える
+      emoji: 1, // 😀は絵文字として別に数える
     });
   });
 });
@@ -372,5 +385,51 @@ describe('countText 英字の割合', () => {
     expect(countText('a あ\n', 400).lettersRatio).toBe(50);
     expect(countText('', 400).lettersRatio).toBe(0);
     expect(countText('  \n', 400).lettersRatio).toBe(0);
+  });
+});
+
+describe('countText 絵文字の文字数', () => {
+  it('絵文字を数え、肌色修飾子と異体字セレクタは数えない', () => {
+    // 😀・👍・❤・国旗のRegional Indicator2つ = 5
+    expect(countText('😀👍🏽❤️🇯🇵', 400).characterTypes.emoji).toBe(5);
+    expect(countText('あいう', 400).characterTypes.emoji).toBe(0);
+  });
+
+  it('★や半角数字・#は数えず、©は絵文字として数え、空テキストは0', () => {
+    expect(countText('★123#', 400).characterTypes.emoji).toBe(0);
+    expect(countText('©', 400).characterTypes.emoji).toBe(1);
+    expect(countText('', 400).characterTypes.emoji).toBe(0);
+  });
+});
+
+describe('countText 平均文長', () => {
+  it('空白・改行を除く文字数を文の数で割った値を返す', () => {
+    // 空白除く7字 / 2文 = 3.5
+    expect(countText('あいう。かき。', 400).averageSentenceCharacters).toBe(3.5);
+    // 空白除く14字 / 2文 = 7
+    expect(countText('Hello world! Hi.', 400).averageSentenceCharacters).toBe(7);
+    // 空白・改行は分子に入らない
+    expect(countText('あ い。\n', 400).averageSentenceCharacters).toBe(3);
+  });
+
+  it('文末記号がない・空テキストでは0', () => {
+    expect(countText('あいう', 400).averageSentenceCharacters).toBe(0);
+    expect(countText('', 400).averageSentenceCharacters).toBe(0);
+  });
+});
+
+describe('countText 数字の割合', () => {
+  it('数字（半角・全角）の割合を空白・改行を除く文字数に対して返す（小数第1位）', () => {
+    // 数字2字 / 空白除く11字 = 18.181...% → 18.2
+    expect(countText('あいうアイ漢字ab12', 400).digitsRatio).toBe(18.2);
+    expect(countText('１２', 400).digitsRatio).toBe(100);
+    // 漢数字は数字に数えない
+    expect(countText('〇一', 400).digitsRatio).toBe(0);
+  });
+
+  it('空白・改行は分母に入らず、空・空白だけでは0', () => {
+    expect(countText('1 あ\n', 400).digitsRatio).toBe(50);
+    expect(countText('', 400).digitsRatio).toBe(0);
+    expect(countText('  \n', 400).digitsRatio).toBe(0);
   });
 });
