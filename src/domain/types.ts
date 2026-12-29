@@ -19,6 +19,8 @@ export interface CharacterTypeCounts {
   letters: number;
   /** 記号の文字数（句読点と通貨・修飾・数学記号。中黒・長音符・絵文字・その他の記号は含まない） */
   symbols: number;
+  /** 絵文字の文字数（Extended_Pictographicと国旗用Regional Indicatorのコードポイント数。肌色修飾子・異体字セレクタは含まない） */
+  emoji: number;
 }
 
 /** 改行コードの種類ごとの件数（CRLFは1件として数え、LF・CRと二重に数えない）。 */
@@ -85,4 +87,8 @@ export interface TextStats {
   whitespaceRatio: number;
   /** 英字割合（空白・改行を除く文字数に対する百分率、小数第1位まで。空は0） */
   lettersRatio: number;
+  /** 数字の割合（空白・改行を除く文字数に対する百分率、小数第1位まで。空は0） */
+  digitsRatio: number;
+  /** 平均文長（空白・改行を除く文字数÷文の数。丸めは表示側で行う。文の数が0なら0） */
+  averageSentenceCharacters: number;
 }
